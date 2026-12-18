@@ -68,7 +68,7 @@ struct SettingsView: View {
             }
 
             Section(L("About")) {
-                LabeledContent("AnyDoc Nice Gui", value: L("Version %@", Platform.appVersion))
+                LabeledContent("A Nice Markdown", value: L("Version %@", Platform.appVersion))
                 LabeledContent(L("Author"), value: Converter.author)
             }
         }

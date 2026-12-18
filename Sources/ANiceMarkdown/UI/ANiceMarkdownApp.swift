@@ -10,12 +10,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct AnyDocNiceGuiApp: App {
+struct ANiceMarkdownApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject private var conv = Converter.shared
 
     var body: some Scene {
-        Window("AnyDoc Nice Gui", id: "main") {
+        Window("A Nice Markdown", id: "main") {
             ContentView()
                 .environmentObject(conv)
                 .frame(minWidth: 600, minHeight: 520)
@@ -25,7 +25,7 @@ struct AnyDocNiceGuiApp: App {
         .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button(L("About AnyDoc Nice Gui")) { Platform.showAbout() }
+                Button(L("About A Nice Markdown")) { Platform.showAbout() }
             }
             CommandGroup(replacing: .newItem) {
                 Button(L("Convert Files or Folders…")) { conv.add(Platform.chooseItems()) }

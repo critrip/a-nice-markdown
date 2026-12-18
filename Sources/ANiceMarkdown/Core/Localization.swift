@@ -5,8 +5,8 @@ import Foundation
 // English is the source language: it is written in the code and needs no file.
 //
 // Catalogs are read from two folders; a user file wins over a bundled one with the same name:
-//   1. AnyDoc Nice Gui.app/Contents/Resources/Languages/   (shipped with the app, from `Languages/` in the repo)
-//   2. ~/Library/Application Support/AnyDoc Nice Gui/Languages/   (added by the user, no rebuild needed)
+//   1. A Nice Markdown.app/Contents/Resources/Languages/   (shipped with the app, from `Languages/` in the repo)
+//   2. ~/Library/Application Support/A Nice Markdown/Languages/   (added by the user, no rebuild needed)
 
 /// A language the interface can be shown in
 struct Language: Identifiable, Hashable {
@@ -21,7 +21,10 @@ struct Language: Identifiable, Hashable {
 
 /// Loads .po catalogs and translates interface strings. Safe to call from any thread.
 final class Localizer: @unchecked Sendable {
-    static let shared = Localizer()
+    static let shared: Localizer = {
+        Platform.migrateFromPreviousName()
+        return Localizer()
+    }()
 
     /// UserDefaults value meaning "follow the macOS language"
     static let systemChoice = "system"
@@ -50,7 +53,7 @@ final class Localizer: @unchecked Sendable {
     /// Folder where users can drop extra or updated .po files
     static var userFolder: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("AnyDoc Nice Gui/Languages", isDirectory: true)
+            .appendingPathComponent("A Nice Markdown/Languages", isDirectory: true)
     }
 
     private static var bundledFolder: URL? {

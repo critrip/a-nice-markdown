@@ -104,8 +104,8 @@ def write(path, header, strings, translations):
 
 
 TEMPLATE_HEADER = (
-    "Project-Id-Version: AnyDoc Nice Gui\n"
-    "Report-Msgid-Bugs-To: https://github.com/critrip/anydoc-nice-gui/issues\n"
+    "Project-Id-Version: A Nice Markdown\n"
+    "Report-Msgid-Bugs-To: https://github.com/critrip/a-nice-markdown/issues\n"
     "MIME-Version: 1.0\n"
     "Content-Type: text/plain; charset=UTF-8\n"
     "Content-Transfer-Encoding: 8bit\n"

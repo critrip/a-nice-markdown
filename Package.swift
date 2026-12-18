@@ -2,9 +2,9 @@
 import PackageDescription
 
 let package = Package(
-    name: "AnyDocNiceGui",
+    name: "ANiceMarkdown",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "AnyDocNiceGui", path: "Sources/AnyDocNiceGui")
+        .executableTarget(name: "ANiceMarkdown", path: "Sources/ANiceMarkdown")
     ]
 )

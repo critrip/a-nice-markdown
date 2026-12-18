@@ -1,488 +1,488 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AnyDoc Nice Gui\n"
-"Report-Msgid-Bugs-To: https://github.com/critrip/anydoc-nice-gui/issues\n"
+"Project-Id-Version: A Nice Markdown\n"
+"Report-Msgid-Bugs-To: https://github.com/critrip/a-nice-markdown/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: ru_RU\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: Sources/AnyDocNiceGui/Core/AnydocCLI.swift:80
+#: Sources/ANiceMarkdown/Core/AnydocCLI.swift:80
 msgid "Scanned PDF (image-only pages): turn on OCR to convert it."
 msgstr "Отсканированный PDF (страницы только из изображений): включите OCR, чтобы его преобразовать."
 
-#: Sources/AnyDocNiceGui/Core/AnydocCLI.swift:84
+#: Sources/ANiceMarkdown/Core/AnydocCLI.swift:84
 #, c-format
 msgid "anydoc exited with code %d"
 msgstr "anydoc завершился с кодом %d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:26
+#: Sources/ANiceMarkdown/Core/Converter.swift:29
 msgid "Languages reloaded"
 msgstr "Языки перезагружены"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:124 Sources/AnyDocNiceGui/Core/Converter.swift:311
+#: Sources/ANiceMarkdown/Core/Converter.swift:127 Sources/ANiceMarkdown/Core/Converter.swift:314
 msgid "anydoc not found"
 msgstr "anydoc не найден"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:125
+#: Sources/ANiceMarkdown/Core/Converter.swift:128
 msgid "Looking for anydoc…"
 msgstr "Поиск anydoc…"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:150 Sources/AnyDocNiceGui/UI/ContentView.swift:420
+#: Sources/ANiceMarkdown/Core/Converter.swift:153 Sources/ANiceMarkdown/UI/ContentView.swift:419
 msgid "Enter one or more links starting with http:// or https://"
 msgstr "Введите одну или несколько ссылок, начинающихся с http:// или https://"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:160
+#: Sources/ANiceMarkdown/Core/Converter.swift:163
 msgid "Nothing to convert in the clipboard: copy files, a link or formatted text (e.g. from Word)."
 msgstr "В буфере обмена нечего преобразовывать: скопируйте файлы, ссылку или форматированный текст (например, из Word)."
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:181
+#: Sources/ANiceMarkdown/Core/Converter.swift:184
 msgid "Enter an absolute path (e.g. ~/Documents/markdown)"
 msgstr "Введите абсолютный путь (например, ~/Documents/markdown)"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:184 Sources/AnyDocNiceGui/Core/Converter.swift:320
+#: Sources/ANiceMarkdown/Core/Converter.swift:187 Sources/ANiceMarkdown/Core/Converter.swift:323
 #, c-format
 msgid "Can't create the folder: %@"
 msgstr "Не удалось создать папку: %@"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:244 Sources/AnyDocNiceGui/Core/Job.swift:74 Sources/AnyDocNiceGui/Core/Job.swift:107
+#: Sources/ANiceMarkdown/Core/Converter.swift:247 Sources/ANiceMarkdown/Core/Job.swift:74 Sources/ANiceMarkdown/Core/Job.swift:107
 msgid "Clipboard"
 msgstr "Буфер обмена"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:286
+#: Sources/ANiceMarkdown/Core/Converter.swift:289
 #, c-format
 msgid "Converted: %d"
 msgstr "Преобразовано: %d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:287
+#: Sources/ANiceMarkdown/Core/Converter.swift:290
 #, c-format
 msgid "Errors: %d"
 msgstr "Ошибки: %d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:288
+#: Sources/ANiceMarkdown/Core/Converter.swift:291
 #, c-format
 msgid "Queued: %d"
 msgstr "В очереди: %d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:289
+#: Sources/ANiceMarkdown/Core/Converter.swift:292
 #, c-format
 msgid "Skipped: %d"
 msgstr "Пропущено: %d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:330
+#: Sources/ANiceMarkdown/Core/Converter.swift:333
 msgid "Downloading…"
 msgstr "Загрузка…"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:365
+#: Sources/ANiceMarkdown/Core/Converter.swift:368
 msgid "Markdown copied to the clipboard"
 msgstr "Markdown скопирован в буфер обмена"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:379
+#: Sources/ANiceMarkdown/Core/Converter.swift:382
 #, c-format
 msgid "OCR on this Mac: page %d of %d…"
 msgstr "OCR на этом Mac: страница %d из %d…"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:390
+#: Sources/ANiceMarkdown/Core/Converter.swift:393
 #, c-format
 msgid "Can't write the file: %@"
 msgstr "Не удалось записать файл: %@"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:404
+#: Sources/ANiceMarkdown/Core/Converter.swift:407
 #, c-format
 msgid "Download failed: HTTP %d"
 msgstr "Ошибка загрузки: HTTP %d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:408
+#: Sources/ANiceMarkdown/Core/Converter.swift:411
 msgid "This link is a web page, not a document: anydoc converts files like PDF, Word or Excel."
 msgstr "Эта ссылка ведёт на веб-страницу, а не на документ: anydoc преобразует файлы PDF, Word, Excel и т. п."
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:414
+#: Sources/ANiceMarkdown/Core/Converter.swift:417
 #, c-format
 msgid "Download failed: %@"
 msgstr "Ошибка загрузки: %@"
 
-#: Sources/AnyDocNiceGui/Core/Job.swift:69
+#: Sources/ANiceMarkdown/Core/Job.swift:69
 #, c-format
 msgid "Items selected: %d"
 msgstr "Выбрано элементов: %d"
 
-#: Sources/AnyDocNiceGui/Core/Localization.swift:155 Sources/AnyDocNiceGui/Platform/Platform.swift:37 Sources/AnyDocNiceGui/UI/ContentView.swift:397 Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:57
+#: Sources/ANiceMarkdown/Core/Localization.swift:158 Sources/ANiceMarkdown/Platform/Platform.swift:37 Sources/ANiceMarkdown/UI/ContentView.swift:396 Sources/ANiceMarkdown/UI/SaveOptionsView.swift:57
 msgid "Convert"
 msgstr "Преобразовать"
 
-#: Sources/AnyDocNiceGui/Core/Localization.swift:160 Sources/AnyDocNiceGui/UI/ContentView.swift:222
+#: Sources/ANiceMarkdown/Core/Localization.swift:163 Sources/ANiceMarkdown/UI/ContentView.swift:221
 #, c-format
 msgid "Convert %d"
 msgstr "Преобразовать: %d"
 
-#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:38
+#: Sources/ANiceMarkdown/Platform/LocalOCR.swift:38
 msgid "Can't open the PDF for OCR."
 msgstr "Не удалось открыть PDF для OCR."
 
-#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:41
+#: Sources/ANiceMarkdown/Platform/LocalOCR.swift:41
 msgid "The PDF is password-protected."
 msgstr "PDF защищён паролем."
 
-#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:51
+#: Sources/ANiceMarkdown/Platform/LocalOCR.swift:51
 #, c-format
 msgid "OCR failed: %@"
 msgstr "Ошибка OCR: %@"
 
-#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:55
+#: Sources/ANiceMarkdown/Platform/LocalOCR.swift:55
 msgid "OCR found no text in this PDF."
 msgstr "OCR не нашёл текста в этом PDF."
 
-#: Sources/AnyDocNiceGui/Platform/Platform.swift:47
+#: Sources/ANiceMarkdown/Platform/Platform.swift:47
 msgid "Choose"
 msgstr "Выбрать"
 
-#: Sources/AnyDocNiceGui/Platform/Platform.swift:86
+#: Sources/ANiceMarkdown/Platform/Platform.swift:86
 #, c-format
 msgid "by %@"
 msgstr "автор: %@"
 
-#: Sources/AnyDocNiceGui/Platform/Platform.swift:87
+#: Sources/ANiceMarkdown/Platform/Platform.swift:87
 msgid "An independent desktop app for anydoc, the document converter by Firecrawl"
 msgstr "Независимое настольное приложение для anydoc — конвертера документов от Firecrawl"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:28
-msgid "About AnyDoc Nice Gui"
-msgstr "О программе AnyDoc Nice Gui"
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:28
+msgid "About A Nice Markdown"
+msgstr "О программе A Nice Markdown"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:31
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:31
 msgid "Convert Files or Folders…"
 msgstr "Преобразовать файлы или папки…"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:33
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:33
 msgid "Convert from Link…"
 msgstr "Преобразовать по ссылке…"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:35
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:35
 msgid "Convert Clipboard"
 msgstr "Преобразовать буфер обмена"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:39
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:39
 msgid "Open Last Destination"
 msgstr "Открыть последнюю папку назначения"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:41
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:41
 msgid "Start Conversion"
 msgstr "Начать преобразование"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:41
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:41
 msgid "Pause Conversion"
 msgstr "Приостановить преобразование"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:44
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:44
 msgid "Clear Finished"
 msgstr "Убрать завершённые"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:48 Sources/AnyDocNiceGui/UI/SettingsView.swift:10
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:48 Sources/ANiceMarkdown/UI/SettingsView.swift:10
 msgid "Appearance"
 msgstr "Оформление"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:49 Sources/AnyDocNiceGui/UI/SettingsView.swift:11
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:49 Sources/ANiceMarkdown/UI/SettingsView.swift:11
 msgid "Automatic"
 msgstr "Автоматически"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:50 Sources/AnyDocNiceGui/UI/ContentView.swift:81 Sources/AnyDocNiceGui/UI/SettingsView.swift:12
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:50 Sources/ANiceMarkdown/UI/ContentView.swift:80 Sources/ANiceMarkdown/UI/SettingsView.swift:12
 msgid "Light"
 msgstr "Светлое"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:51 Sources/AnyDocNiceGui/UI/ContentView.swift:82 Sources/AnyDocNiceGui/UI/SettingsView.swift:13
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:51 Sources/ANiceMarkdown/UI/ContentView.swift:81 Sources/ANiceMarkdown/UI/SettingsView.swift:13
 msgid "Dark"
 msgstr "Тёмное"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:53 Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:54 Sources/AnyDocNiceGui/UI/SettingsView.swift:16
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:53 Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:54 Sources/ANiceMarkdown/UI/SettingsView.swift:16
 msgid "Language"
 msgstr "Язык"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:60
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:60
 msgid "Open Languages Folder…"
 msgstr "Открыть папку языков…"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:61 Sources/AnyDocNiceGui/UI/SettingsView.swift:21
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:61 Sources/ANiceMarkdown/UI/SettingsView.swift:21
 msgid "Reload Languages"
 msgstr "Перезагрузить языки"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:77
+#: Sources/ANiceMarkdown/UI/ContentView.swift:76
 msgid "Open anydoc on GitHub"
 msgstr "Открыть anydoc на GitHub"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:80
+#: Sources/ANiceMarkdown/UI/ContentView.swift:79
 msgid "Automatic (follows macOS)"
 msgstr "Автоматически (как в macOS)"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:93 Sources/AnyDocNiceGui/UI/ContentView.swift:94
+#: Sources/ANiceMarkdown/UI/ContentView.swift:92 Sources/ANiceMarkdown/UI/ContentView.swift:93
 msgid "Settings"
 msgstr "Настройки"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:115
+#: Sources/ANiceMarkdown/UI/ContentView.swift:114
 msgid "Drop files, folders or links here"
 msgstr "Перетащите сюда файлы, папки или ссылки"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:126
+#: Sources/ANiceMarkdown/UI/ContentView.swift:125
 msgid "Choose files or folders…"
 msgstr "Выбрать файлы или папки…"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:141
+#: Sources/ANiceMarkdown/UI/ContentView.swift:140
 msgid "Drop more files, folders or links"
 msgstr "Перетащите ещё файлы, папки или ссылки"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:148
+#: Sources/ANiceMarkdown/UI/ContentView.swift:147
 msgid "Choose…"
 msgstr "Выбрать…"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:159 Sources/AnyDocNiceGui/UI/ContentView.swift:163
+#: Sources/ANiceMarkdown/UI/ContentView.swift:158 Sources/ANiceMarkdown/UI/ContentView.swift:162
 msgid "Paste"
 msgstr "Вставить"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:164
+#: Sources/ANiceMarkdown/UI/ContentView.swift:163
 msgid "Convert what's in the clipboard: copied files, links or formatted text (⇧⌘V)"
 msgstr "Преобразовать содержимое буфера обмена: скопированные файлы, ссылки или форматированный текст (⇧⌘V)"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:169
+#: Sources/ANiceMarkdown/UI/ContentView.swift:168
 msgid "Link"
 msgstr "Ссылка"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:173 Sources/AnyDocNiceGui/UI/ContentView.swift:379
+#: Sources/ANiceMarkdown/UI/ContentView.swift:172 Sources/ANiceMarkdown/UI/ContentView.swift:378
 msgid "Convert from a link"
 msgstr "Преобразовать по ссылке"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:174
+#: Sources/ANiceMarkdown/UI/ContentView.swift:173
 msgid "Convert a document from a link (⌘L)"
 msgstr "Преобразовать документ по ссылке (⌘L)"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:189
+#: Sources/ANiceMarkdown/UI/ContentView.swift:188
 msgid "Empty queue"
 msgstr "Очистить очередь"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:191
+#: Sources/ANiceMarkdown/UI/ContentView.swift:190
 msgid "Clear finished"
 msgstr "Убрать завершённые"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:230
+#: Sources/ANiceMarkdown/UI/ContentView.swift:229
 msgid "Pause"
 msgstr "Пауза"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:241
+#: Sources/ANiceMarkdown/UI/ContentView.swift:240
 msgid "With Firecrawl OCR, scanned PDFs are uploaded in full to Firecrawl. Don't use it with confidential documents."
 msgstr "При OCR через Firecrawl отсканированные PDF целиком загружаются в Firecrawl. Не используйте его для конфиденциальных документов."
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:247 Sources/AnyDocNiceGui/UI/SettingsView.swift:27
+#: Sources/ANiceMarkdown/UI/ContentView.swift:246 Sources/ANiceMarkdown/UI/SettingsView.swift:27
 msgid "OCR for scanned PDFs"
 msgstr "OCR для отсканированных PDF"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:251 Sources/AnyDocNiceGui/UI/SettingsView.swift:28
+#: Sources/ANiceMarkdown/UI/ContentView.swift:250 Sources/ANiceMarkdown/UI/SettingsView.swift:28
 msgid "Off"
 msgstr "Выкл."
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:252 Sources/AnyDocNiceGui/UI/SettingsView.swift:29
+#: Sources/ANiceMarkdown/UI/ContentView.swift:251 Sources/ANiceMarkdown/UI/SettingsView.swift:29
 msgid "On this Mac"
 msgstr "На этом Mac"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:259
+#: Sources/ANiceMarkdown/UI/ContentView.swift:258
 msgid "Off: scanned PDFs fail · On this Mac: macOS reads them, nothing is uploaded · Firecrawl: uploaded in full"
 msgstr "Выкл.: отсканированные PDF не преобразуются · На этом Mac: их читает macOS, ничего не загружается · Firecrawl: загружаются целиком"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:262
+#: Sources/ANiceMarkdown/UI/ContentView.swift:261
 msgid "OCR settings…"
 msgstr "Настройки OCR…"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:270
+#: Sources/ANiceMarkdown/UI/ContentView.swift:269
 msgid "Open last destination"
 msgstr "Открыть последнюю папку назначения"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:320
+#: Sources/ANiceMarkdown/UI/ContentView.swift:319
 msgid "anydoc is not installed"
 msgstr "anydoc не установлен"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:323
-msgid "AnyDoc Nice Gui needs the anydoc command-line tool. Install it with Node.js:"
-msgstr "AnyDoc Nice Gui нужна утилита командной строки anydoc. Установите её с помощью Node.js:"
+#: Sources/ANiceMarkdown/UI/ContentView.swift:322
+msgid "A Nice Markdown needs the anydoc command-line tool. Install it with Node.js:"
+msgstr "A Nice Markdown нужна утилита командной строки anydoc. Установите её с помощью Node.js:"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:334
+#: Sources/ANiceMarkdown/UI/ContentView.swift:333
 msgid "Copy command"
 msgstr "Скопировать команду"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:344 Sources/AnyDocNiceGui/UI/SettingsView.swift:64
+#: Sources/ANiceMarkdown/UI/ContentView.swift:343 Sources/ANiceMarkdown/UI/SettingsView.swift:64
 msgid "Check again"
 msgstr "Проверить снова"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:349
+#: Sources/ANiceMarkdown/UI/ContentView.swift:348
 msgid "Open on GitHub"
 msgstr "Открыть на GitHub"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:388
+#: Sources/ANiceMarkdown/UI/ContentView.swift:387
 msgid "Links to PDF, Word, Excel, PowerPoint… files. One per line. Web pages are not supported."
 msgstr "Ссылки на файлы PDF, Word, Excel, PowerPoint… По одной на строку. Веб-страницы не поддерживаются."
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:394 Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:54
+#: Sources/ANiceMarkdown/UI/ContentView.swift:393 Sources/ANiceMarkdown/UI/SaveOptionsView.swift:54
 msgid "Cancel"
 msgstr "Отмена"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:29
+#: Sources/ANiceMarkdown/UI/JobRow.swift:29
 msgid "Remove from list"
 msgstr "Убрать из списка"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:33
+#: Sources/ANiceMarkdown/UI/JobRow.swift:33
 msgid "Open"
 msgstr "Открыть"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:35
+#: Sources/ANiceMarkdown/UI/JobRow.swift:35
 msgid "Copy Markdown"
 msgstr "Скопировать Markdown"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:40
+#: Sources/ANiceMarkdown/UI/JobRow.swift:40
 msgid "Show in Finder"
 msgstr "Показать в Finder"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:54
+#: Sources/ANiceMarkdown/UI/JobRow.swift:54
 msgid "Queued"
 msgstr "В очереди"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:55
+#: Sources/ANiceMarkdown/UI/JobRow.swift:55
 msgid "Converting…"
 msgstr "Преобразование…"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:58
+#: Sources/ANiceMarkdown/UI/JobRow.swift:58
 msgid "Unsupported format"
 msgstr "Неподдерживаемый формат"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:13
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:13
 msgid "Where should the Markdown go?"
 msgstr "Куда сохранить Markdown?"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:25
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:25
 msgid "In a folder I choose"
 msgstr "В выбранную мной папку"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:26
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:26
 msgid "The folder is created if it doesn't exist."
 msgstr "Если папки нет, она будет создана."
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:34
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:34
 msgid "Next to each original file"
 msgstr "Рядом с каждым исходным файлом"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:35
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:35
 msgid "Each .md is saved in the same folder as its source file."
 msgstr "Каждый .md сохраняется в той же папке, что и исходный файл."
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:39
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:39
 msgid "Links and clipboard content are always saved in a folder."
 msgstr "Ссылки и содержимое буфера обмена всегда сохраняются в папку."
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:79
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:79
 msgid "Browse…"
 msgstr "Обзор…"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:86
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:86
 msgid "Recreate the folder structure"
 msgstr "Воссоздать структуру папок"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:90
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:90
 msgid "Clients/Quotes/offer.docx → <folder>/Clients/Quotes/offer.md"
 msgstr "Клиенты/Сметы/предложение.docx → <папка>/Клиенты/Сметы/предложение.md"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:91
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:91
 msgid "All .md files go straight into the folder (duplicates become “name (2).md”)."
 msgstr "Все .md попадают прямо в папку (повторяющиеся имена становятся «имя (2).md»)."
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:9
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:9
 msgid "General"
 msgstr "Основные"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:20
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:20
 msgid "Open Languages Folder"
 msgstr "Открыть папку языков"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:23
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:23
 msgid "Help translate"
 msgstr "Помочь с переводом"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:30
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:30
 msgid "Firecrawl (online)"
 msgstr "Firecrawl (онлайн)"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:40
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:40
 msgid "Parse mode"
 msgstr "Режим разбора"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:41
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:41
 msgid "Auto"
 msgstr "Авто"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:42
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:42
 msgid "Fast"
 msgstr "Быстрый"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:48
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:48
 msgid "Firecrawl API key"
 msgstr "API-ключ Firecrawl"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:49
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:49
 msgid "optional"
 msgstr "необязательно"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:50
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:50
 msgid "Firecrawl server"
 msgstr "Сервер Firecrawl"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:53
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:53
 msgid "Firecrawl OCR"
 msgstr "OCR через Firecrawl"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:55
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:55
 msgid "Used only when OCR is set to Firecrawl, which never turns on by itself: each time the app starts it is back to the last choice between Off and On this Mac. The API key is kept in the macOS Keychain. Set your own server to use a self-hosted Firecrawl, so documents never leave your network."
 msgstr "Используются только при OCR через Firecrawl, который никогда не включается сам: при каждом запуске приложение возвращается к последнему выбору между «Выкл.» и «На этом Mac». API-ключ хранится в связке ключей macOS. Укажите свой сервер, чтобы использовать Firecrawl на собственном хостинге: тогда документы не покидают вашу сеть."
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:60
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:60
 msgid "Status"
 msgstr "Состояние"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:66
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:66
 msgid "anydoc on GitHub"
 msgstr "anydoc на GitHub"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:70
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:70
 msgid "About"
 msgstr "О программе"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:71
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:71
 #, c-format
 msgid "Version %@"
 msgstr "Версия %@"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:72
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:72
 msgid "Author"
 msgstr "Автор"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:84
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:84
 msgid "anydoc reads the text of PDFs on your Mac. Scanned PDFs (pages that are only images) have no text and fail."
 msgstr "anydoc читает текст PDF на вашем Mac. В отсканированных PDF (страницы только из изображений) нет текста, и они не преобразуются."
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:86
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:86
 msgid "Scanned PDFs are read by macOS (Vision) on this Mac: nothing is uploaded. Plain text, page by page, without tables or layout."
 msgstr "Отсканированные PDF читает macOS (Vision) на этом Mac: ничего не загружается. Простой текст по страницам, без таблиц и вёрстки."
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:88
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:88
 msgid "Scanned PDFs are uploaded in full to Firecrawl Parse. Don't use it with confidential documents."
 msgstr "Отсканированные PDF целиком загружаются в Firecrawl Parse. Не используйте для конфиденциальных документов."
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:94
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:94
 msgid "Extracts the text and uses OCR only where needed."
 msgstr "Извлекает текст и применяет OCR только там, где нужно."
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:95
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:95
 msgid "Extracts text only, no OCR: quickest."
 msgstr "Только извлечение текста, без OCR: самый быстрый."
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:96
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:96
 msgid "Runs OCR on every page: slowest, for difficult scans."
 msgstr "OCR каждой страницы: самый медленный, для сложных сканов."
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:106
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:106
 msgid "System Default"
 msgstr "Как в системе"

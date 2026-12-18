@@ -3,7 +3,10 @@ import Foundation
 /// App state: file queue, save options, conversion.
 @MainActor
 final class Converter: ObservableObject {
-    static let shared = Converter()
+    static let shared: Converter = {
+        Platform.migrateFromPreviousName()
+        return Converter()
+    }()
 
     @Published var jobs: [Job] = []
     @Published var cliVersion: String? = nil
@@ -88,7 +91,7 @@ final class Converter: ObservableObject {
             outDir = URL(fileURLWithPath: p, isDirectory: true)
         } else {
             outDir = FileManager.default.homeDirectoryForCurrentUser
-                .appendingPathComponent("Downloads/anydoc-md", isDirectory: true)
+                .appendingPathComponent("Downloads/a-nice-markdown", isDirectory: true)
         }
         Task { await setup() }
         let saved = appearance
@@ -117,7 +120,7 @@ final class Converter: ObservableObject {
     nonisolated static let githubURL = URL(string: "https://github.com/firecrawl/anydoc")!
     nonisolated static let installCommand = "npm install -g @firecrawl/anydoc"
     nonisolated static let author = "@CriTrip"
-    nonisolated static let translateURL = URL(string: "https://github.com/critrip/anydoc-nice-gui/blob/main/TRANSLATING.md")!
+    nonisolated static let translateURL = URL(string: "https://github.com/critrip/a-nice-markdown/blob/main/TRANSLATING.md")!
 
     /// anydoc status for the header
     var status: String {
@@ -397,7 +400,7 @@ final class Converter: ObservableObject {
     /// Downloads a link into memory. Web pages are rejected: anydoc converts documents, not websites.
     private static func download(_ url: URL) async -> Result<(Data, String?), DownloadError> {
         var req = URLRequest(url: url, timeoutInterval: 60)
-        req.setValue("AnyDocNiceGui", forHTTPHeaderField: "User-Agent")
+        req.setValue("ANiceMarkdown", forHTTPHeaderField: "User-Agent")
         do {
             let (data, resp) = try await URLSession.shared.data(for: req)
             if let http = resp as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {

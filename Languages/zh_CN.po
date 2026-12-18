@@ -1,488 +1,488 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AnyDoc Nice Gui\n"
-"Report-Msgid-Bugs-To: https://github.com/critrip/anydoc-nice-gui/issues\n"
+"Project-Id-Version: A Nice Markdown\n"
+"Report-Msgid-Bugs-To: https://github.com/critrip/a-nice-markdown/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: Sources/AnyDocNiceGui/Core/AnydocCLI.swift:80
+#: Sources/ANiceMarkdown/Core/AnydocCLI.swift:80
 msgid "Scanned PDF (image-only pages): turn on OCR to convert it."
 msgstr "扫描的 PDF（仅含图像的页面）：请开启 OCR 进行转换。"
 
-#: Sources/AnyDocNiceGui/Core/AnydocCLI.swift:84
+#: Sources/ANiceMarkdown/Core/AnydocCLI.swift:84
 #, c-format
 msgid "anydoc exited with code %d"
 msgstr "anydoc 已退出，代码 %d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:26
+#: Sources/ANiceMarkdown/Core/Converter.swift:29
 msgid "Languages reloaded"
 msgstr "已重新加载语言"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:124 Sources/AnyDocNiceGui/Core/Converter.swift:311
+#: Sources/ANiceMarkdown/Core/Converter.swift:127 Sources/ANiceMarkdown/Core/Converter.swift:314
 msgid "anydoc not found"
 msgstr "未找到 anydoc"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:125
+#: Sources/ANiceMarkdown/Core/Converter.swift:128
 msgid "Looking for anydoc…"
 msgstr "正在查找 anydoc…"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:150 Sources/AnyDocNiceGui/UI/ContentView.swift:420
+#: Sources/ANiceMarkdown/Core/Converter.swift:153 Sources/ANiceMarkdown/UI/ContentView.swift:419
 msgid "Enter one or more links starting with http:// or https://"
 msgstr "输入一个或多个以 http:// 或 https:// 开头的链接"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:160
+#: Sources/ANiceMarkdown/Core/Converter.swift:163
 msgid "Nothing to convert in the clipboard: copy files, a link or formatted text (e.g. from Word)."
 msgstr "剪贴板中没有可转换的内容：请复制文件、链接或带格式的文本（例如来自 Word）。"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:181
+#: Sources/ANiceMarkdown/Core/Converter.swift:184
 msgid "Enter an absolute path (e.g. ~/Documents/markdown)"
 msgstr "输入绝对路径（例如 ~/Documents/markdown）"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:184 Sources/AnyDocNiceGui/Core/Converter.swift:320
+#: Sources/ANiceMarkdown/Core/Converter.swift:187 Sources/ANiceMarkdown/Core/Converter.swift:323
 #, c-format
 msgid "Can't create the folder: %@"
 msgstr "无法创建文件夹：%@"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:244 Sources/AnyDocNiceGui/Core/Job.swift:74 Sources/AnyDocNiceGui/Core/Job.swift:107
+#: Sources/ANiceMarkdown/Core/Converter.swift:247 Sources/ANiceMarkdown/Core/Job.swift:74 Sources/ANiceMarkdown/Core/Job.swift:107
 msgid "Clipboard"
 msgstr "剪贴板"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:286
+#: Sources/ANiceMarkdown/Core/Converter.swift:289
 #, c-format
 msgid "Converted: %d"
 msgstr "已转换：%d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:287
+#: Sources/ANiceMarkdown/Core/Converter.swift:290
 #, c-format
 msgid "Errors: %d"
 msgstr "错误：%d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:288
+#: Sources/ANiceMarkdown/Core/Converter.swift:291
 #, c-format
 msgid "Queued: %d"
 msgstr "排队中：%d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:289
+#: Sources/ANiceMarkdown/Core/Converter.swift:292
 #, c-format
 msgid "Skipped: %d"
 msgstr "已跳过：%d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:330
+#: Sources/ANiceMarkdown/Core/Converter.swift:333
 msgid "Downloading…"
 msgstr "正在下载…"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:365
+#: Sources/ANiceMarkdown/Core/Converter.swift:368
 msgid "Markdown copied to the clipboard"
 msgstr "Markdown 已复制到剪贴板"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:379
+#: Sources/ANiceMarkdown/Core/Converter.swift:382
 #, c-format
 msgid "OCR on this Mac: page %d of %d…"
 msgstr "本机 OCR：第 %d 页，共 %d 页…"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:390
+#: Sources/ANiceMarkdown/Core/Converter.swift:393
 #, c-format
 msgid "Can't write the file: %@"
 msgstr "无法写入文件：%@"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:404
+#: Sources/ANiceMarkdown/Core/Converter.swift:407
 #, c-format
 msgid "Download failed: HTTP %d"
 msgstr "下载失败：HTTP %d"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:408
+#: Sources/ANiceMarkdown/Core/Converter.swift:411
 msgid "This link is a web page, not a document: anydoc converts files like PDF, Word or Excel."
 msgstr "此链接是网页而不是文档：anydoc 转换的是 PDF、Word 或 Excel 等文件。"
 
-#: Sources/AnyDocNiceGui/Core/Converter.swift:414
+#: Sources/ANiceMarkdown/Core/Converter.swift:417
 #, c-format
 msgid "Download failed: %@"
 msgstr "下载失败：%@"
 
-#: Sources/AnyDocNiceGui/Core/Job.swift:69
+#: Sources/ANiceMarkdown/Core/Job.swift:69
 #, c-format
 msgid "Items selected: %d"
 msgstr "已选择项目：%d"
 
-#: Sources/AnyDocNiceGui/Core/Localization.swift:155 Sources/AnyDocNiceGui/Platform/Platform.swift:37 Sources/AnyDocNiceGui/UI/ContentView.swift:397 Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:57
+#: Sources/ANiceMarkdown/Core/Localization.swift:158 Sources/ANiceMarkdown/Platform/Platform.swift:37 Sources/ANiceMarkdown/UI/ContentView.swift:396 Sources/ANiceMarkdown/UI/SaveOptionsView.swift:57
 msgid "Convert"
 msgstr "转换"
 
-#: Sources/AnyDocNiceGui/Core/Localization.swift:160 Sources/AnyDocNiceGui/UI/ContentView.swift:222
+#: Sources/ANiceMarkdown/Core/Localization.swift:163 Sources/ANiceMarkdown/UI/ContentView.swift:221
 #, c-format
 msgid "Convert %d"
 msgstr "转换 %d 个"
 
-#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:38
+#: Sources/ANiceMarkdown/Platform/LocalOCR.swift:38
 msgid "Can't open the PDF for OCR."
 msgstr "无法打开 PDF 进行 OCR。"
 
-#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:41
+#: Sources/ANiceMarkdown/Platform/LocalOCR.swift:41
 msgid "The PDF is password-protected."
 msgstr "此 PDF 受密码保护。"
 
-#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:51
+#: Sources/ANiceMarkdown/Platform/LocalOCR.swift:51
 #, c-format
 msgid "OCR failed: %@"
 msgstr "OCR 失败：%@"
 
-#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:55
+#: Sources/ANiceMarkdown/Platform/LocalOCR.swift:55
 msgid "OCR found no text in this PDF."
 msgstr "OCR 未在此 PDF 中找到文本。"
 
-#: Sources/AnyDocNiceGui/Platform/Platform.swift:47
+#: Sources/ANiceMarkdown/Platform/Platform.swift:47
 msgid "Choose"
 msgstr "选择"
 
-#: Sources/AnyDocNiceGui/Platform/Platform.swift:86
+#: Sources/ANiceMarkdown/Platform/Platform.swift:86
 #, c-format
 msgid "by %@"
 msgstr "作者 %@"
 
-#: Sources/AnyDocNiceGui/Platform/Platform.swift:87
+#: Sources/ANiceMarkdown/Platform/Platform.swift:87
 msgid "An independent desktop app for anydoc, the document converter by Firecrawl"
 msgstr "anydoc 的独立桌面应用，anydoc 是 Firecrawl 出品的文档转换工具"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:28
-msgid "About AnyDoc Nice Gui"
-msgstr "关于 AnyDoc Nice Gui"
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:28
+msgid "About A Nice Markdown"
+msgstr "关于 A Nice Markdown"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:31
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:31
 msgid "Convert Files or Folders…"
 msgstr "转换文件或文件夹…"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:33
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:33
 msgid "Convert from Link…"
 msgstr "从链接转换…"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:35
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:35
 msgid "Convert Clipboard"
 msgstr "转换剪贴板"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:39
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:39
 msgid "Open Last Destination"
 msgstr "打开上次的目标位置"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:41
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:41
 msgid "Start Conversion"
 msgstr "开始转换"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:41
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:41
 msgid "Pause Conversion"
 msgstr "暂停转换"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:44
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:44
 msgid "Clear Finished"
 msgstr "清除已完成"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:48 Sources/AnyDocNiceGui/UI/SettingsView.swift:10
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:48 Sources/ANiceMarkdown/UI/SettingsView.swift:10
 msgid "Appearance"
 msgstr "外观"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:49 Sources/AnyDocNiceGui/UI/SettingsView.swift:11
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:49 Sources/ANiceMarkdown/UI/SettingsView.swift:11
 msgid "Automatic"
 msgstr "自动"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:50 Sources/AnyDocNiceGui/UI/ContentView.swift:81 Sources/AnyDocNiceGui/UI/SettingsView.swift:12
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:50 Sources/ANiceMarkdown/UI/ContentView.swift:80 Sources/ANiceMarkdown/UI/SettingsView.swift:12
 msgid "Light"
 msgstr "浅色"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:51 Sources/AnyDocNiceGui/UI/ContentView.swift:82 Sources/AnyDocNiceGui/UI/SettingsView.swift:13
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:51 Sources/ANiceMarkdown/UI/ContentView.swift:81 Sources/ANiceMarkdown/UI/SettingsView.swift:13
 msgid "Dark"
 msgstr "深色"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:53 Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:54 Sources/AnyDocNiceGui/UI/SettingsView.swift:16
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:53 Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:54 Sources/ANiceMarkdown/UI/SettingsView.swift:16
 msgid "Language"
 msgstr "语言"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:60
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:60
 msgid "Open Languages Folder…"
 msgstr "打开语言文件夹…"
 
-#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:61 Sources/AnyDocNiceGui/UI/SettingsView.swift:21
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:61 Sources/ANiceMarkdown/UI/SettingsView.swift:21
 msgid "Reload Languages"
 msgstr "重新加载语言"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:77
+#: Sources/ANiceMarkdown/UI/ContentView.swift:76
 msgid "Open anydoc on GitHub"
 msgstr "在 GitHub 上打开 anydoc"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:80
+#: Sources/ANiceMarkdown/UI/ContentView.swift:79
 msgid "Automatic (follows macOS)"
 msgstr "自动（跟随 macOS）"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:93 Sources/AnyDocNiceGui/UI/ContentView.swift:94
+#: Sources/ANiceMarkdown/UI/ContentView.swift:92 Sources/ANiceMarkdown/UI/ContentView.swift:93
 msgid "Settings"
 msgstr "设置"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:115
+#: Sources/ANiceMarkdown/UI/ContentView.swift:114
 msgid "Drop files, folders or links here"
 msgstr "将文件、文件夹或链接拖到这里"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:126
+#: Sources/ANiceMarkdown/UI/ContentView.swift:125
 msgid "Choose files or folders…"
 msgstr "选择文件或文件夹…"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:141
+#: Sources/ANiceMarkdown/UI/ContentView.swift:140
 msgid "Drop more files, folders or links"
 msgstr "拖入更多文件、文件夹或链接"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:148
+#: Sources/ANiceMarkdown/UI/ContentView.swift:147
 msgid "Choose…"
 msgstr "选择…"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:159 Sources/AnyDocNiceGui/UI/ContentView.swift:163
+#: Sources/ANiceMarkdown/UI/ContentView.swift:158 Sources/ANiceMarkdown/UI/ContentView.swift:162
 msgid "Paste"
 msgstr "粘贴"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:164
+#: Sources/ANiceMarkdown/UI/ContentView.swift:163
 msgid "Convert what's in the clipboard: copied files, links or formatted text (⇧⌘V)"
 msgstr "转换剪贴板中的内容：复制的文件、链接或带格式的文本 (⇧⌘V)"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:169
+#: Sources/ANiceMarkdown/UI/ContentView.swift:168
 msgid "Link"
 msgstr "链接"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:173 Sources/AnyDocNiceGui/UI/ContentView.swift:379
+#: Sources/ANiceMarkdown/UI/ContentView.swift:172 Sources/ANiceMarkdown/UI/ContentView.swift:378
 msgid "Convert from a link"
 msgstr "从链接转换"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:174
+#: Sources/ANiceMarkdown/UI/ContentView.swift:173
 msgid "Convert a document from a link (⌘L)"
 msgstr "从链接转换文档 (⌘L)"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:189
+#: Sources/ANiceMarkdown/UI/ContentView.swift:188
 msgid "Empty queue"
 msgstr "清空队列"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:191
+#: Sources/ANiceMarkdown/UI/ContentView.swift:190
 msgid "Clear finished"
 msgstr "清除已完成"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:230
+#: Sources/ANiceMarkdown/UI/ContentView.swift:229
 msgid "Pause"
 msgstr "暂停"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:241
+#: Sources/ANiceMarkdown/UI/ContentView.swift:240
 msgid "With Firecrawl OCR, scanned PDFs are uploaded in full to Firecrawl. Don't use it with confidential documents."
 msgstr "使用 Firecrawl OCR 时，扫描的 PDF 会被完整上传到 Firecrawl。请勿用于机密文档。"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:247 Sources/AnyDocNiceGui/UI/SettingsView.swift:27
+#: Sources/ANiceMarkdown/UI/ContentView.swift:246 Sources/ANiceMarkdown/UI/SettingsView.swift:27
 msgid "OCR for scanned PDFs"
 msgstr "扫描 PDF 的 OCR"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:251 Sources/AnyDocNiceGui/UI/SettingsView.swift:28
+#: Sources/ANiceMarkdown/UI/ContentView.swift:250 Sources/ANiceMarkdown/UI/SettingsView.swift:28
 msgid "Off"
 msgstr "关闭"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:252 Sources/AnyDocNiceGui/UI/SettingsView.swift:29
+#: Sources/ANiceMarkdown/UI/ContentView.swift:251 Sources/ANiceMarkdown/UI/SettingsView.swift:29
 msgid "On this Mac"
 msgstr "在本机"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:259
+#: Sources/ANiceMarkdown/UI/ContentView.swift:258
 msgid "Off: scanned PDFs fail · On this Mac: macOS reads them, nothing is uploaded · Firecrawl: uploaded in full"
 msgstr "关闭：扫描的 PDF 转换失败 · 在本机：由 macOS 识别，不上传任何内容 · Firecrawl：完整上传"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:262
+#: Sources/ANiceMarkdown/UI/ContentView.swift:261
 msgid "OCR settings…"
 msgstr "OCR 设置…"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:270
+#: Sources/ANiceMarkdown/UI/ContentView.swift:269
 msgid "Open last destination"
 msgstr "打开上次的目标位置"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:320
+#: Sources/ANiceMarkdown/UI/ContentView.swift:319
 msgid "anydoc is not installed"
 msgstr "未安装 anydoc"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:323
-msgid "AnyDoc Nice Gui needs the anydoc command-line tool. Install it with Node.js:"
-msgstr "AnyDoc Nice Gui 需要命令行工具 anydoc。请用 Node.js 安装："
+#: Sources/ANiceMarkdown/UI/ContentView.swift:322
+msgid "A Nice Markdown needs the anydoc command-line tool. Install it with Node.js:"
+msgstr "A Nice Markdown 需要命令行工具 anydoc。请用 Node.js 安装："
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:334
+#: Sources/ANiceMarkdown/UI/ContentView.swift:333
 msgid "Copy command"
 msgstr "复制命令"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:344 Sources/AnyDocNiceGui/UI/SettingsView.swift:64
+#: Sources/ANiceMarkdown/UI/ContentView.swift:343 Sources/ANiceMarkdown/UI/SettingsView.swift:64
 msgid "Check again"
 msgstr "重新检查"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:349
+#: Sources/ANiceMarkdown/UI/ContentView.swift:348
 msgid "Open on GitHub"
 msgstr "在 GitHub 上打开"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:388
+#: Sources/ANiceMarkdown/UI/ContentView.swift:387
 msgid "Links to PDF, Word, Excel, PowerPoint… files. One per line. Web pages are not supported."
 msgstr "指向 PDF、Word、Excel、PowerPoint 等文件的链接，每行一个。不支持网页。"
 
-#: Sources/AnyDocNiceGui/UI/ContentView.swift:394 Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:54
+#: Sources/ANiceMarkdown/UI/ContentView.swift:393 Sources/ANiceMarkdown/UI/SaveOptionsView.swift:54
 msgid "Cancel"
 msgstr "取消"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:29
+#: Sources/ANiceMarkdown/UI/JobRow.swift:29
 msgid "Remove from list"
 msgstr "从列表中移除"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:33
+#: Sources/ANiceMarkdown/UI/JobRow.swift:33
 msgid "Open"
 msgstr "打开"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:35
+#: Sources/ANiceMarkdown/UI/JobRow.swift:35
 msgid "Copy Markdown"
 msgstr "复制 Markdown"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:40
+#: Sources/ANiceMarkdown/UI/JobRow.swift:40
 msgid "Show in Finder"
 msgstr "在访达中显示"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:54
+#: Sources/ANiceMarkdown/UI/JobRow.swift:54
 msgid "Queued"
 msgstr "排队中"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:55
+#: Sources/ANiceMarkdown/UI/JobRow.swift:55
 msgid "Converting…"
 msgstr "正在转换…"
 
-#: Sources/AnyDocNiceGui/UI/JobRow.swift:58
+#: Sources/ANiceMarkdown/UI/JobRow.swift:58
 msgid "Unsupported format"
 msgstr "不支持的格式"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:13
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:13
 msgid "Where should the Markdown go?"
 msgstr "Markdown 保存到哪里？"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:25
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:25
 msgid "In a folder I choose"
 msgstr "保存到我选择的文件夹"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:26
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:26
 msgid "The folder is created if it doesn't exist."
 msgstr "文件夹不存在时会自动创建。"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:34
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:34
 msgid "Next to each original file"
 msgstr "保存在每个原始文件旁边"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:35
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:35
 msgid "Each .md is saved in the same folder as its source file."
 msgstr "每个 .md 文件都保存在其源文件所在的文件夹中。"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:39
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:39
 msgid "Links and clipboard content are always saved in a folder."
 msgstr "链接和剪贴板内容始终保存到文件夹中。"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:79
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:79
 msgid "Browse…"
 msgstr "浏览…"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:86
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:86
 msgid "Recreate the folder structure"
 msgstr "重建文件夹结构"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:90
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:90
 msgid "Clients/Quotes/offer.docx → <folder>/Clients/Quotes/offer.md"
 msgstr "客户/报价/方案.docx → <文件夹>/客户/报价/方案.md"
 
-#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:91
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:91
 msgid "All .md files go straight into the folder (duplicates become “name (2).md”)."
 msgstr "所有 .md 文件直接放入该文件夹（重名文件会变成“名称 (2).md”）。"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:9
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:9
 msgid "General"
 msgstr "通用"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:20
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:20
 msgid "Open Languages Folder"
 msgstr "打开语言文件夹"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:23
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:23
 msgid "Help translate"
 msgstr "帮助翻译"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:30
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:30
 msgid "Firecrawl (online)"
 msgstr "Firecrawl（在线）"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:40
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:40
 msgid "Parse mode"
 msgstr "解析模式"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:41
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:41
 msgid "Auto"
 msgstr "自动"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:42
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:42
 msgid "Fast"
 msgstr "快速"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:48
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:48
 msgid "Firecrawl API key"
 msgstr "Firecrawl API 密钥"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:49
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:49
 msgid "optional"
 msgstr "可选"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:50
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:50
 msgid "Firecrawl server"
 msgstr "Firecrawl 服务器"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:53
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:53
 msgid "Firecrawl OCR"
 msgstr "Firecrawl OCR"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:55
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:55
 msgid "Used only when OCR is set to Firecrawl, which never turns on by itself: each time the app starts it is back to the last choice between Off and On this Mac. The API key is kept in the macOS Keychain. Set your own server to use a self-hosted Firecrawl, so documents never leave your network."
 msgstr "仅在 OCR 设为 Firecrawl 时使用，而 Firecrawl 永远不会自动开启：每次启动应用时都会回到上次在“关闭”和“在本机”之间的选择。API 密钥保存在 macOS 钥匙串中。填写自己的服务器即可使用自托管的 Firecrawl，文档不会离开你的网络。"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:60
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:60
 msgid "Status"
 msgstr "状态"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:66
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:66
 msgid "anydoc on GitHub"
 msgstr "GitHub 上的 anydoc"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:70
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:70
 msgid "About"
 msgstr "关于"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:71
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:71
 #, c-format
 msgid "Version %@"
 msgstr "版本 %@"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:72
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:72
 msgid "Author"
 msgstr "作者"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:84
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:84
 msgid "anydoc reads the text of PDFs on your Mac. Scanned PDFs (pages that are only images) have no text and fail."
 msgstr "anydoc 在你的 Mac 上读取 PDF 中的文本。扫描的 PDF（仅含图像的页面）没有文本，会转换失败。"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:86
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:86
 msgid "Scanned PDFs are read by macOS (Vision) on this Mac: nothing is uploaded. Plain text, page by page, without tables or layout."
 msgstr "扫描的 PDF 由 macOS（Vision）在本机识别：不上传任何内容。按页输出纯文本，不含表格和版式。"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:88
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:88
 msgid "Scanned PDFs are uploaded in full to Firecrawl Parse. Don't use it with confidential documents."
 msgstr "扫描的 PDF 会被完整上传到 Firecrawl Parse。请勿用于机密文档。"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:94
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:94
 msgid "Extracts the text and uses OCR only where needed."
 msgstr "提取文本，仅在需要时使用 OCR。"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:95
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:95
 msgid "Extracts text only, no OCR: quickest."
 msgstr "仅提取文本，不做 OCR：最快。"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:96
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:96
 msgid "Runs OCR on every page: slowest, for difficult scans."
 msgstr "对每一页进行 OCR：最慢，适合难以识别的扫描件。"
 
-#: Sources/AnyDocNiceGui/UI/SettingsView.swift:106
+#: Sources/ANiceMarkdown/UI/SettingsView.swift:106
 msgid "System Default"
 msgstr "跟随系统"

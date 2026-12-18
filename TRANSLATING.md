@@ -1,6 +1,6 @@
-# Translating AnyDoc Nice Gui
+# Translating A Nice Markdown
 
-AnyDoc Nice Gui uses standard [gettext](https://www.gnu.org/software/gettext/) `.po` files, so you can translate it
+A Nice Markdown uses standard [gettext](https://www.gnu.org/software/gettext/) `.po` files, so you can translate it
 with any PO editor ([Poedit](https://poedit.net) is free) or a plain text editor. No programming needed.
 
 ## Files
@@ -26,8 +26,8 @@ The non-Italian translations are a first version: corrections from native speake
 
 ## Try a translation without building the app
 
-1. In AnyDoc Nice Gui choose **View → Language → Open Languages Folder…**. It opens
-   `~/Library/Application Support/AnyDoc Nice Gui/Languages/`.
+1. In A Nice Markdown choose **View → Language → Open Languages Folder…**. It opens
+   `~/Library/Application Support/A Nice Markdown/Languages/`.
 2. Copy `Languages/messages.pot` there and rename it, for example `ja_JP.po`
    (or copy an existing `.po` to improve it: a file in this folder wins over the one built into the app).
 3. Translate it with Poedit and save.
@@ -47,7 +47,7 @@ Missing translations simply show in English, so you can test a partial file at a
 ## Send your translation
 
 Open a pull request that adds or changes the file in `Languages/`. If you are not familiar with Git, open an
-[issue](https://github.com/critrip/anydoc-nice-gui/issues) and attach the `.po` file.
+[issue](https://github.com/critrip/a-nice-markdown/issues) and attach the `.po` file.
 
 ## For developers
 

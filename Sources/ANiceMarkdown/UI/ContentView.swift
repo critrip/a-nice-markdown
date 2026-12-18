@@ -50,12 +50,11 @@ struct ContentView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            RoundedRectangle(cornerRadius: 7, style: .continuous)
-                .fill(Brand.blue)
-                .frame(width: 26, height: 26)
-                .overlay(Image(systemName: "text.alignleft")
-                    .font(.system(size: 12, weight: .bold)).foregroundStyle(.white))
-            Text("AnyDoc Nice Gui")
+            Image(nsImage: Platform.appIcon)
+                .resizable()
+                .frame(width: 32, height: 32)
+                .accessibilityHidden(true)
+            Text("A Nice Markdown")
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(Brand.ink)
             Spacer()
@@ -320,7 +319,7 @@ struct MissingCLIView: View {
                 Text(L("anydoc is not installed"))
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(Brand.ink)
-                Text(L("AnyDoc Nice Gui needs the anydoc command-line tool. Install it with Node.js:"))
+                Text(L("A Nice Markdown needs the anydoc command-line tool. Install it with Node.js:"))
                     .font(.system(size: 12))
                     .foregroundStyle(Brand.grey)
                     .multilineTextAlignment(.center)

@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [1.0.0] - 2026-12-18
 
 First public release, for macOS 14 and later.
+The app was briefly published as *AnyDoc Nice Gui* before being renamed **A Nice Markdown**.
 
 ### Added
 
@@ -23,3 +24,4 @@ First public release, for macOS 14 and later.
   from gettext `.po` files. Extra or updated `.po` files can be added by users without rebuilding the app.
 - Local OCR recognises the interface and macOS languages.
 - Universal app for Apple silicon and Intel Macs.
+- App icon: a document with an "N" and the Markdown down arrow.
