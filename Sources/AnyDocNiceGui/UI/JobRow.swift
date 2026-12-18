@@ -26,18 +26,18 @@ struct JobRow: View {
             }
             Spacer(minLength: 8)
             if hover && (job.state == .waiting || job.state == .skipped || job.state == .failed) {
-                IconButton(systemName: "xmark", help: tr("Remove from list", "Togli dalla lista")) { conv.remove(job) }
+                IconButton(systemName: "xmark", help: L("Remove from list")) { conv.remove(job) }
             }
             if job.state == .done, let out = job.output {
                 HStack(spacing: 2) {
-                    IconButton(systemName: "arrow.up.forward.square", help: tr("Open", "Apri")) { Platform.open(out) }
+                    IconButton(systemName: "arrow.up.forward.square", help: L("Open")) { Platform.open(out) }
                     IconButton(systemName: copied ? "checkmark" : "doc.on.doc",
-                               help: tr("Copy Markdown", "Copia il Markdown")) {
+                               help: L("Copy Markdown")) {
                         Platform.copyToClipboard(contentsOf: out)
                         copied = true
                         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { copied = false }
                     }
-                    IconButton(systemName: "folder", help: tr("Show in Finder", "Mostra nel Finder")) { Platform.revealInFinder(out) }
+                    IconButton(systemName: "folder", help: L("Show in Finder")) { Platform.revealInFinder(out) }
                 }
             }
         }
@@ -51,11 +51,11 @@ struct JobRow: View {
     private var subtitle: String {
         let where_ = folder.isEmpty ? "" : " · " + folder
         switch job.state {
-        case .waiting: return tr("Queued", "In coda") + where_
-        case .running: return (job.message.isEmpty ? tr("Converting…", "Conversione…") : job.message) + where_
+        case .waiting: return L("Queued") + where_
+        case .running: return (job.message.isEmpty ? L("Converting…") : job.message) + where_
         case .done: return job.output.map { Platform.abbreviated($0) } ?? ""
         case .failed: return job.message
-        case .skipped: return tr("Unsupported format", "Formato non supportato") + where_
+        case .skipped: return L("Unsupported format") + where_
         }
     }
 

@@ -77,12 +77,11 @@ enum AnydocCLI {
         let (code, out) = await run(loc.binary, args, env: env, stdin: stdin)
         if code == 0, FileManager.default.fileExists(atPath: output.path) { return nil }
         if code == 3 {
-            return Failure(message: tr("Scanned PDF (image-only pages): turn on OCR to convert it.",
-                                       "PDF scansionato (pagine solo immagine): attiva l'OCR per convertirlo."),
+            return Failure(message: L("Scanned PDF (image-only pages): turn on OCR to convert it."),
                            needsOCR: true)
         }
         let msg = out.trimmingCharacters(in: .whitespacesAndNewlines)
-        return Failure(message: msg.isEmpty ? tr("anydoc exited with code ", "anydoc è uscito con codice ") + "\(code)"
+        return Failure(message: msg.isEmpty ? L("anydoc exited with code %d", Int(code))
                                             : String(msg.prefix(600)))
     }
 

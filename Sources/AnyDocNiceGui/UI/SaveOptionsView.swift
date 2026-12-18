@@ -10,7 +10,7 @@ struct SaveOptionsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(tr("Where should the Markdown go?", "Dove salvo i Markdown?"))
+                Text(L("Where should the Markdown go?"))
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(Brand.ink)
                 Text(batch.title)
@@ -22,9 +22,8 @@ struct SaveOptionsView: View {
             VStack(spacing: 10) {
                 OptionCard(selected: !nextToOriginal,
                            icon: "folder",
-                           title: tr("In a folder I choose", "In una cartella che scelgo"),
-                           detail: tr("The folder is created if it doesn't exist.",
-                                      "La cartella viene creata se non esiste.")) {
+                           title: L("In a folder I choose"),
+                           detail: L("The folder is created if it doesn't exist.")) {
                     conv.saveNextToOriginal = false
                 }
                 if !nextToOriginal { folderOptions }
@@ -32,14 +31,12 @@ struct SaveOptionsView: View {
                 if batch.onlyFiles {
                 OptionCard(selected: conv.saveNextToOriginal,
                            icon: "doc.on.doc",
-                           title: tr("Next to each original file", "Accanto a ogni file originale"),
-                           detail: tr("Each .md is saved in the same folder as its source file.",
-                                      "Ogni .md viene creato nella stessa cartella del file di partenza.")) {
+                           title: L("Next to each original file"),
+                           detail: L("Each .md is saved in the same folder as its source file.")) {
                     conv.saveNextToOriginal = true
                 }
                 } else {
-                    Text(tr("Links and clipboard content are always saved in a folder.",
-                            "Link e appunti si salvano sempre in una cartella."))
+                    Text(L("Links and clipboard content are always saved in a folder."))
                         .font(.system(size: 11)).foregroundStyle(Brand.grey)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -54,10 +51,10 @@ struct SaveOptionsView: View {
 
             HStack(spacing: 10) {
                 Spacer()
-                Button(tr("Cancel", "Annulla")) { conv.cancelPending() }
+                Button(L("Cancel")) { conv.cancelPending() }
                     .buttonStyle(SecondaryButtonStyle())
                     .keyboardShortcut(.cancelAction)
-                Button(tr("Convert", "Converti")) { error = conv.confirm(path: path) }
+                Button(L("Convert")) { error = conv.confirm(path: path) }
                     .buttonStyle(PrimaryButtonStyle())
                     .keyboardShortcut(.defaultAction)
                     .disabled(!nextToOriginal && path.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -79,21 +76,19 @@ struct SaveOptionsView: View {
                 TextField("~/Documents/markdown", text: $path)
                     .font(.system(size: 12, design: .monospaced))
                     .field()
-                Button(tr("Browse…", "Sfoglia…")) {
+                Button(L("Browse…")) {
                     if let u = Platform.chooseFolder(startingAt: path) { path = Platform.abbreviated(u) }
                 }
                 .buttonStyle(SecondaryButtonStyle())
             }
             Toggle(isOn: $conv.keepStructure) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(tr("Recreate the folder structure", "Ricrea la struttura delle cartelle"))
+                    Text(L("Recreate the folder structure"))
                         .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(Brand.ink)
                     Text(conv.keepStructure
-                         ? tr("Clients/Quotes/offer.docx → <folder>/Clients/Quotes/offer.md",
-                              "Clienti/Preventivi/offerta.docx → <cartella>/Clienti/Preventivi/offerta.md")
-                         : tr("All .md files go straight into the folder (duplicates become “name (2).md”).",
-                              "Tutti i .md direttamente nella cartella (i nomi doppi diventano “nome (2).md”)."))
+                         ? L("Clients/Quotes/offer.docx → <folder>/Clients/Quotes/offer.md")
+                         : L("All .md files go straight into the folder (duplicates become “name (2).md”)."))
                         .font(.system(size: 11))
                         .foregroundStyle(Brand.grey)
                 }

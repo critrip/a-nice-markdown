@@ -23,29 +23,32 @@ see [Relationship with anydoc and Firecrawl](#relationship-with-anydoc-and-firec
 - **Links**: convert a document straight from a URL, or drag a link from your browser.
 - **Clipboard**: convert files copied in Finder, links, or formatted text copied from Word, Pages or Mail.
   The Markdown goes straight back to the clipboard.
-- **Every anydoc format**: 21 file extensions across documents, presentations, spreadsheets, PDF and EPUB.
+- **Every [anydoc](https://github.com/firecrawl/anydoc) format**: 21 file extensions across documents, presentations, spreadsheets, PDF and EPUB.
 - **You decide where files go**, at every conversion: a folder of your choice (optionally mirroring the
   original folder structure) or next to each original file.
 - **Never overwrites**: if `report.md` exists, the new file becomes `report (2).md`.
 - **A real queue**: three conversions at a time, Play and Pause for large batches, per-file status and errors.
 - **Scanned PDFs**: OCR **on your Mac** with Apple's Vision framework, or through Firecrawl Parse if you choose to.
 - **Private by default**: everything runs locally unless you explicitly pick an online service.
-- Light, dark or automatic appearance. English and Italian interface.
+- Light, dark or automatic appearance.
+- **8 languages**: English, Italian, Spanish, French, German, Portuguese, Russian and Chinese, from standard `.po`
+  files that anyone can improve or extend. See [Languages](#languages).
 
 ## Requirements
 
 | | |
 |---|---|
 | Operating system | macOS 14 Sonoma or later (Apple silicon or Intel) |
-| anydoc | installed separately with Node.js (see below) |
+| [anydoc](https://github.com/firecrawl/anydoc) | installed separately with Node.js (see below) |
 | To build from source | Xcode 15+ or the Xcode Command Line Tools (Swift 5.9) |
 
 ## Installation
 
 ### 1. Install anydoc
 
-AnyDoc Nice Gui does the interface; the conversion itself is done by the anydoc command-line tool, which you
-install once with [Node.js](https://nodejs.org):
+AnyDoc Nice Gui does the interface; the conversion itself is done by the
+[anydoc](https://github.com/firecrawl/anydoc) command-line tool by Firecrawl, which you install once with
+[Node.js](https://nodejs.org):
 
 ```bash
 npm install -g @firecrawl/anydoc
@@ -54,9 +57,24 @@ npm install -g @firecrawl/anydoc
 Check it with `anydoc --version`. If anydoc is missing, the app tells you, shows the command to copy and
 links to its GitHub page. Once installed, click **Check again**: no restart needed.
 
-### 2. Build the app
+### 2. Download the app
 
-There are no prebuilt releases yet. The app is a Swift package with no third-party dependencies:
+Download `AnyDoc-Nice-Gui-<version>-macOS.zip` from the
+[latest release](https://github.com/critrip/anydoc-nice-gui/releases/latest), unzip it and move
+**AnyDoc Nice Gui** to your Applications folder. It runs natively on Apple silicon and Intel Macs.
+
+The app is open source and signed ad hoc, but not notarised by Apple, so the first time macOS blocks it:
+
+1. Open the app once and close the warning.
+2. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to
+   "AnyDoc Nice Gui was blocked".
+3. Confirm with **Open**. From then on it opens normally.
+
+Alternatively, run `xattr -dr com.apple.quarantine "/Applications/AnyDoc Nice Gui.app"` in Terminal.
+
+### Or build it from source
+
+The app is a Swift package with no third-party dependencies:
 
 ```bash
 git clone https://github.com/critrip/anydoc-nice-gui.git
@@ -64,11 +82,8 @@ cd anydoc-nice-gui
 ./build.sh
 ```
 
-This creates `AnyDoc Nice Gui.app` in the project folder. Move it to `/Applications` if you like.
+This creates a universal (Apple silicon and Intel) `AnyDoc Nice Gui.app` in the project folder.
 You can also double-click `Build.command` in Finder.
-
-The app is signed ad hoc, not notarised: the first time, macOS may block it. Right-click the app, choose
-**Open**, then confirm.
 
 ## Usage
 
@@ -98,9 +113,19 @@ The app is signed ad hoc, not notarised: the first time, macOS may block it. Rig
 | ⇧⌘D | Open the last destination folder |
 | ⌘, | Settings |
 
+## Languages
+
+The interface follows your macOS language and can be changed from **View → Language**:
+English, Italiano, Español, Français, Deutsch, Português (Brasil), Русский and 中文 (简体).
+
+Translations are plain gettext `.po` files in [`Languages/`](Languages), editable with Poedit or any PO tool.
+You can add a new language or fix an existing one without rebuilding the app: put the `.po` file in
+**View → Language → Open Languages Folder…** and choose **Reload Languages**.
+See [TRANSLATING.md](TRANSLATING.md) to contribute.
+
 ## Supported formats
 
-AnyDoc Nice Gui accepts every extension anydoc recognises. anydoc detects the real format from the file's
+AnyDoc Nice Gui accepts every extension [anydoc](https://github.com/firecrawl/anydoc) recognises. anydoc detects the real format from the file's
 content; other files in a dropped folder are listed as *skipped*, and hidden files and Office lock files
 (`~$…`) are ignored.
 
@@ -115,13 +140,13 @@ Links must point to a document file. Web pages are not supported: anydoc convert
 
 ## Scanned PDFs and OCR
 
-anydoc reads the text layer of a PDF. A scanned PDF is made of images and has no text, so anydoc rejects it.
+[anydoc](https://github.com/firecrawl/anydoc) reads the text layer of a PDF. A scanned PDF is made of images and has no text, so anydoc rejects it.
 Choose how the app handles those pages, at the bottom of the window or in Settings:
 
 | OCR mode | What happens | Data leaves your Mac? |
 |---|---|---|
 | **Off** | Scanned PDFs are marked as errors. | No |
-| **On this Mac** (default) | Apple's Vision framework reads the text locally (English and Italian). | No |
+| **On this Mac** (default) | Apple's Vision framework reads the text locally, in the interface and macOS languages. | No |
 | **Firecrawl** | `anydoc --ocr hosted` sends the whole PDF to [Firecrawl Parse](https://firecrawl.dev/parse). | **Yes** |
 
 For Firecrawl, Settings let you choose the parse mode (`auto`, `fast`, `ocr`), add an optional API key
@@ -134,7 +159,7 @@ takes about a second per page.
 
 ## Privacy
 
-- Conversions run **locally** with anydoc. Local OCR runs locally with Apple Vision.
+- Conversions run **locally** with [anydoc](https://github.com/firecrawl/anydoc). Local OCR runs locally with Apple Vision.
 - The only network access happens when **you** ask for it: downloading a document from a link, or choosing
   **Firecrawl** as OCR mode.
 - **Firecrawl is never remembered**: every time the app starts, OCR is back to *Off* or *On this Mac*.
@@ -142,8 +167,11 @@ takes about a second per page.
 
 ## Roadmap
 
-- [x] macOS app
-- [ ] Prebuilt, notarised macOS releases
+- [x] macOS app (Apple silicon and Intel)
+- [x] Downloadable macOS release
+- [x] Community translations with `.po` files
+- [ ] Notarised macOS release
+- [ ] More conversion engines alongside anydoc
 - [ ] Windows version
 - [ ] Linux version
 
@@ -154,11 +182,13 @@ to make the ports easier.
 
 ```
 Sources/AnyDocNiceGui/
-  Core/       queue, jobs, anydoc CLI, localization
+  Core/       queue, jobs, anydoc CLI, .po localization
   Platform/   AppKit, Keychain, clipboard, appearance, local OCR (Vision)
   UI/         SwiftUI views and styles
+Languages/    translations (.pot template and .po files)
 Resources/    app icon
-build.sh      release build and .app packaging
+scripts/      update-translations.py
+build.sh      universal release build and .app packaging
 ```
 
 ## Relationship with anydoc and Firecrawl
@@ -167,6 +197,7 @@ AnyDoc Nice Gui is an **independent, unofficial** project. It is **not affiliate
 sponsored by Firecrawl**. "Firecrawl" and "anydoc" are names of their respective owners and are used here only
 to describe what this app works with.
 
+- [**anydoc**](https://github.com/firecrawl/anydoc) is developed by [Firecrawl](https://github.com/firecrawl).
 - **anydoc is not included** in this repository or in the app. You install it yourself from npm, and the app
   runs the `anydoc` command on your Mac.
 - anydoc is released by Firecrawl under the [MIT License](https://github.com/firecrawl/anydoc/blob/main/LICENSE).

@@ -25,34 +25,42 @@ struct AnyDocNiceGuiApp: App {
         .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button(tr("About AnyDoc Nice Gui", "Informazioni su AnyDoc Nice Gui")) { Platform.showAbout() }
+                Button(L("About AnyDoc Nice Gui")) { Platform.showAbout() }
             }
             CommandGroup(replacing: .newItem) {
-                Button(tr("Convert Files or Folders…", "Converti file o cartelle…")) { conv.add(Platform.chooseItems()) }
+                Button(L("Convert Files or Folders…")) { conv.add(Platform.chooseItems()) }
                     .keyboardShortcut("o")
-                Button(tr("Convert from Link…", "Converti da link…")) { conv.urlEntry = true }
+                Button(L("Convert from Link…")) { conv.urlEntry = true }
                     .keyboardShortcut("l")
-                Button(tr("Convert Clipboard", "Converti appunti")) { conv.pasteFromClipboard() }
+                Button(L("Convert Clipboard")) { conv.pasteFromClipboard() }
                     .keyboardShortcut("v", modifiers: [.command, .shift])
             }
             CommandMenu("Markdown") {
-                Button(tr("Open Last Destination", "Apri ultima destinazione")) { Platform.openFolder(conv.outDir) }
+                Button(L("Open Last Destination")) { Platform.openFolder(conv.outDir) }
                     .keyboardShortcut("d", modifiers: [.command, .shift])
-                Button(conv.paused ? tr("Start Conversion", "Avvia conversione") : tr("Pause Conversion", "Metti in pausa"))
+                Button(conv.paused ? L("Start Conversion") : L("Pause Conversion"))
                     { conv.togglePlay() }
                     .keyboardShortcut(.return, modifiers: [.command])
-                Button(tr("Clear Finished", "Togli finiti")) { conv.clearFinished() }
+                Button(L("Clear Finished")) { conv.clearFinished() }
                     .keyboardShortcut(.delete, modifiers: [.command])
+            }
+            CommandGroup(before: .toolbar) {
+                Picker(L("Appearance"), selection: $conv.appearance) {
+                    Text(L("Automatic")).tag(Appearance.auto)
+                    Text(L("Light")).tag(Appearance.light)
+                    Text(L("Dark")).tag(Appearance.dark)
+                }
+                Menu(L("Language")) {
+                    Picker(L("Language"), selection: $conv.language) {
+                        LanguageMenuItems(languages: conv.languages)
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                    Divider()
+                    Button(L("Open Languages Folder…")) { conv.openLanguagesFolder() }
+                    Button(L("Reload Languages")) { conv.reloadLanguages() }
+                }
                 Divider()
-                Picker(tr("Appearance", "Aspetto"), selection: $conv.appearance) {
-                    Text(tr("Automatic", "Automatico")).tag(Appearance.auto)
-                    Text(tr("Light", "Chiaro")).tag(Appearance.light)
-                    Text(tr("Dark", "Scuro")).tag(Appearance.dark)
-                }
-                Picker(tr("Language", "Lingua"), selection: $conv.lang) {
-                    Text("English").tag(Lang.en)
-                    Text("Italiano").tag(Lang.it)
-                }
             }
         }
 

@@ -34,7 +34,7 @@ enum Platform {
         panel.canChooseFiles = true
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = true
-        panel.prompt = tr("Convert", "Converti")
+        panel.prompt = L("Convert")
         return panel.runModal() == .OK ? panel.urls : []
     }
 
@@ -44,7 +44,7 @@ enum Platform {
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
-        panel.prompt = tr("Choose", "Scegli")
+        panel.prompt = L("Choose")
         let expanded = (path as NSString).expandingTildeInPath
         if FileManager.default.fileExists(atPath: expanded) {
             panel.directoryURL = URL(fileURLWithPath: expanded, isDirectory: true)
@@ -83,8 +83,8 @@ enum Platform {
     /// "About AnyDoc Nice Gui" panel with the author
     static func showAbout() {
         let credits = NSAttributedString(
-            string: tr("by ", "di ") + Converter.author + "\n" + tr("A Mac interface for anydoc by Firecrawl",
-                                                                   "Un'interfaccia Mac per anydoc di Firecrawl"),
+            string: L("by %@", Converter.author) + "\n"
+                + L("An independent desktop app for anydoc, the document converter by Firecrawl"),
             attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor])
         NSApp.orderFrontStandardAboutPanel(options: [
             .applicationName: "AnyDoc Nice Gui",

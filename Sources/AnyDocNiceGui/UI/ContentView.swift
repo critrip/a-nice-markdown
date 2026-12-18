@@ -74,18 +74,13 @@ struct ContentView: View {
                 .background(Capsule().fill(Brand.surface))
             }
             .buttonStyle(.plain)
-            .help(conv.cliMissing ? tr("Open anydoc on GitHub", "Apri anydoc su GitHub") : conv.status)
+            .help(conv.cliMissing ? L("Open anydoc on GitHub") : conv.status)
 
             PillPicker(options: [
-                .init(value: Appearance.auto, icon: "circle.lefthalf.filled", help: tr("Automatic (follows macOS)", "Automatico (segue macOS)")),
-                .init(value: Appearance.light, icon: "sun.max", help: tr("Light", "Chiaro")),
-                .init(value: Appearance.dark, icon: "moon", help: tr("Dark", "Scuro")),
+                .init(value: Appearance.auto, icon: "circle.lefthalf.filled", help: L("Automatic (follows macOS)")),
+                .init(value: Appearance.light, icon: "sun.max", help: L("Light")),
+                .init(value: Appearance.dark, icon: "moon", help: L("Dark")),
             ], selection: $conv.appearance)
-
-            PillPicker(options: [
-                .init(value: Lang.en, text: "EN", help: "English"),
-                .init(value: Lang.it, text: "IT", help: "Italiano"),
-            ], selection: $conv.lang)
 
             SettingsLink {
                 Image(systemName: "gearshape")
@@ -95,8 +90,8 @@ struct ContentView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help(tr("Settings", "Impostazioni"))
-            .accessibilityLabel(tr("Settings", "Impostazioni"))
+            .help(L("Settings"))
+            .accessibilityLabel(L("Settings"))
         }
     }
 
@@ -117,7 +112,7 @@ struct ContentView: View {
                         .foregroundStyle(Brand.blue)
                 }
                 VStack(spacing: 5) {
-                    Text(tr("Drop files, folders or links here", "Trascina qui file, cartelle o link"))
+                    Text(L("Drop files, folders or links here"))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(Brand.ink)
                     Text("Word · PowerPoint · Excel · PDF · OpenDocument · RTF · EPUB · CSV")
@@ -128,7 +123,7 @@ struct ContentView: View {
                         .foregroundStyle(Brand.grey)
                 }
                 HStack(spacing: 8) {
-                    Button(tr("Choose files or folders…", "Scegli file o cartelle…"), action: choose)
+                    Button(L("Choose files or folders…"), action: choose)
                         .buttonStyle(PrimaryButtonStyle())
                     pasteButton(compact: false)
                     linkButton(compact: false)
@@ -143,14 +138,14 @@ struct ContentView: View {
                 Image(systemName: "arrow.down.doc")
                     .font(.system(size: 17, weight: .light))
                     .foregroundStyle(Brand.blue)
-                Text(tr("Drop more files, folders or links", "Trascina altri file, cartelle o link"))
+                Text(L("Drop more files, folders or links"))
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Brand.ink)
                     .lineLimit(1)
                 Spacer()
                 pasteButton(compact: true)
                 linkButton(compact: true)
-                Button(tr("Choose…", "Scegli…"), action: choose)
+                Button(L("Choose…"), action: choose)
                     .buttonStyle(SecondaryButtonStyle())
             }
             .padding(.horizontal, 18)
@@ -161,23 +156,22 @@ struct ContentView: View {
 
     private func pasteButton(compact: Bool) -> some View {
         Button { conv.pasteFromClipboard() } label: {
-            Label(tr("Paste", "Incolla"), systemImage: "doc.on.clipboard")
+            Label(L("Paste"), systemImage: "doc.on.clipboard")
                 .labelStyle(TitleAndIconOrIcon(compact: compact))
         }
         .buttonStyle(SecondaryButtonStyle())
-        .accessibilityLabel(tr("Paste", "Incolla"))
-        .help(tr("Convert what's in the clipboard: copied files, links or formatted text (⇧⌘V)",
-                 "Converti quello che c'è negli appunti: file copiati, link o testo formattato (⇧⌘V)"))
+        .accessibilityLabel(L("Paste"))
+        .help(L("Convert what's in the clipboard: copied files, links or formatted text (⇧⌘V)"))
     }
 
     private func linkButton(compact: Bool) -> some View {
         Button { conv.urlEntry = true } label: {
-            Label(tr("Link", "Link"), systemImage: "link")
+            Label(L("Link"), systemImage: "link")
                 .labelStyle(TitleAndIconOrIcon(compact: compact))
         }
         .buttonStyle(SecondaryButtonStyle())
-        .accessibilityLabel(tr("Convert from a link", "Converti da un link"))
-        .help(tr("Convert a document from a link (⌘L)", "Converti un documento da un link (⌘L)"))
+        .accessibilityLabel(L("Convert from a link"))
+        .help(L("Convert a document from a link (⌘L)"))
         .popover(isPresented: $conv.urlEntry, arrowEdge: .bottom) { LinkEntryView().environmentObject(conv) }
     }
 
@@ -192,9 +186,9 @@ struct ContentView: View {
                         .foregroundStyle(Brand.grey)
                     Spacer()
                     if conv.waitingCount > 0 {
-                        LinkButton(title: tr("Empty queue", "Svuota coda")) { conv.clearQueue() }
+                        LinkButton(title: L("Empty queue")) { conv.clearQueue() }
                     }
-                    LinkButton(title: tr("Clear finished", "Togli finiti")) { conv.clearFinished() }
+                    LinkButton(title: L("Clear finished")) { conv.clearFinished() }
                     if conv.waitingCount > 0 || (conv.hasActiveWork && !conv.paused) {
                         playButton
                     }
@@ -225,7 +219,7 @@ struct ContentView: View {
             Button {
                 conv.start()
             } label: {
-                Label(tr("Convert \(conv.waitingCount)", "Converti \(conv.waitingCount)"), systemImage: "play.fill")
+                Label(L("Convert %d", conv.waitingCount), systemImage: "play.fill")
             }
             .buttonStyle(PrimaryButtonStyle())
             .disabled(!conv.isReady)
@@ -233,7 +227,7 @@ struct ContentView: View {
             Button {
                 conv.pause()
             } label: {
-                Label(tr("Pause", "Pausa"), systemImage: "pause.fill")
+                Label(L("Pause"), systemImage: "pause.fill")
             }
             .buttonStyle(SecondaryButtonStyle())
         }
@@ -244,30 +238,28 @@ struct ContentView: View {
     private var footer: some View {
         VStack(alignment: .leading, spacing: 8) {
             if conv.ocrMode == .firecrawl {
-                Label(tr("With Firecrawl OCR, scanned PDFs are uploaded in full to Firecrawl. Don't use it with confidential documents.",
-                         "Con l'OCR Firecrawl i PDF scansionati vengono inviati interi a Firecrawl. Non usarlo con documenti riservati."),
+                Label(L("With Firecrawl OCR, scanned PDFs are uploaded in full to Firecrawl. Don't use it with confidential documents."),
                       systemImage: "exclamationmark.triangle.fill")
                     .font(.system(size: 11))
                     .foregroundStyle(.orange)
             }
             HStack(spacing: 16) {
-                Text(tr("OCR for scanned PDFs", "OCR per PDF scansionati"))
+                Text(L("OCR for scanned PDFs"))
                     .font(.system(size: 12))
                     .foregroundStyle(Brand.ink)
                 Picker("OCR", selection: $conv.ocrMode) {
-                    Text(tr("Off", "Spento")).tag(OCRMode.off)
-                    Text(tr("On this Mac", "Locale")).tag(OCRMode.local)
+                    Text(L("Off")).tag(OCRMode.off)
+                    Text(L("On this Mac")).tag(OCRMode.local)
                     Text("Firecrawl").tag(OCRMode.firecrawl)
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 .controlSize(.small)
                 .fixedSize()
-                .help(tr("Off: scanned PDFs fail · On this Mac: macOS reads them, nothing is uploaded · Firecrawl: uploaded in full",
-                         "Spento: i PDF scansionati danno errore · Locale: li legge macOS, non si invia niente · Firecrawl: inviati interi"))
+                .help(L("Off: scanned PDFs fail · On this Mac: macOS reads them, nothing is uploaded · Firecrawl: uploaded in full"))
                 if conv.ocrMode == .firecrawl {
                     SettingsLink {
-                        Text(tr("OCR settings…", "Impostazioni OCR…")).font(.system(size: 12))
+                        Text(L("OCR settings…")).font(.system(size: 12))
                     }
                     .buttonStyle(.link)
                 }
@@ -275,7 +267,7 @@ struct ContentView: View {
                 LinkButton(title: Platform.abbreviated(conv.outDir), systemName: "folder") {
                     Platform.openFolder(conv.outDir)
                 }
-                .help(tr("Open last destination", "Apri l'ultima destinazione"))
+                .help(L("Open last destination"))
             }
         }
         .padding(.horizontal, 28)
@@ -325,11 +317,10 @@ struct MissingCLIView: View {
                     .foregroundStyle(.red)
             }
             VStack(spacing: 6) {
-                Text(tr("anydoc is not installed", "anydoc non è installato"))
+                Text(L("anydoc is not installed"))
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(Brand.ink)
-                Text(tr("AnyDoc Nice Gui needs the anydoc command-line tool. Install it with Node.js:",
-                        "AnyDoc Nice Gui ha bisogno dello strumento a riga di comando anydoc. Installalo con Node.js:"))
+                Text(L("AnyDoc Nice Gui needs the anydoc command-line tool. Install it with Node.js:"))
                     .font(.system(size: 12))
                     .foregroundStyle(Brand.grey)
                     .multilineTextAlignment(.center)
@@ -340,7 +331,7 @@ struct MissingCLIView: View {
                     .font(.system(size: 12, design: .monospaced))
                     .foregroundStyle(Brand.ink)
                     .textSelection(.enabled)
-                IconButton(systemName: copied ? "checkmark" : "doc.on.doc", help: tr("Copy command", "Copia comando")) {
+                IconButton(systemName: copied ? "checkmark" : "doc.on.doc", help: L("Copy command")) {
                     Platform.copyText(Converter.installCommand)
                     copied = true
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { copied = false }
@@ -350,12 +341,12 @@ struct MissingCLIView: View {
             .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Brand.bg))
             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Brand.line))
             HStack(spacing: 10) {
-                Button(tr("Check again", "Ricontrolla")) { conv.recheck() }
+                Button(L("Check again")) { conv.recheck() }
                     .buttonStyle(SecondaryButtonStyle())
                 Button {
                     Platform.openURL(Converter.githubURL)
                 } label: {
-                    Label(tr("Open on GitHub", "Apri su GitHub"), systemImage: "arrow.up.right")
+                    Label(L("Open on GitHub"), systemImage: "arrow.up.right")
                 }
                 .buttonStyle(PrimaryButtonStyle())
             }
@@ -385,7 +376,7 @@ struct LinkEntryView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(tr("Convert from a link", "Converti da un link"))
+            Text(L("Convert from a link"))
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(Brand.ink)
             TextField("https://example.com/report.pdf", text: $text, axis: .vertical)
@@ -394,17 +385,16 @@ struct LinkEntryView: View {
                 .field()
                 .focused($focused)
                 .onSubmit(convert)
-            Text(error ?? tr("Links to PDF, Word, Excel, PowerPoint… files. One per line. Web pages are not supported.",
-                             "Link a file PDF, Word, Excel, PowerPoint… Uno per riga. Le pagine web non sono supportate."))
+            Text(error ?? L("Links to PDF, Word, Excel, PowerPoint… files. One per line. Web pages are not supported."))
                 .font(.system(size: 11))
                 .foregroundStyle(error == nil ? Brand.grey : Color.red)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()
-                Button(tr("Cancel", "Annulla")) { conv.urlEntry = false }
+                Button(L("Cancel")) { conv.urlEntry = false }
                     .buttonStyle(SecondaryButtonStyle())
                     .keyboardShortcut(.cancelAction)
-                Button(tr("Convert", "Converti"), action: convert)
+                Button(L("Convert"), action: convert)
                     .buttonStyle(PrimaryButtonStyle())
                     .keyboardShortcut(.defaultAction)
                     .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -427,8 +417,7 @@ struct LinkEntryView: View {
             return ["http", "https"].contains(u.scheme?.lowercased() ?? "") && u.host != nil
         }
         guard ok else {
-            error = tr("Enter one or more links starting with http:// or https://",
-                       "Scrivi uno o più link che iniziano con http:// o https://")
+            error = L("Enter one or more links starting with http:// or https://")
             return
         }
         conv.urlEntry = false

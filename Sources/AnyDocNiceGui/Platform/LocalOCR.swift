@@ -8,8 +8,23 @@ import Vision
 enum LocalOCR {
     struct Failure: Error { let message: String }
 
-    /// Recognised languages, in order of preference
-    static let languages = ["it-IT", "en-US"]
+    /// Recognised languages, in order of preference: the interface language, the macOS preferred
+    /// languages, then English; only those Vision supports, at most four.
+    static let languages: [String] = {
+        let supported = (try? VNRecognizeTextRequest().supportedRecognitionLanguages()) ?? ["en-US"]
+        let wanted = [Localizer.shared.current.code] + Locale.preferredLanguages + ["en-US"]
+        var picked: [String] = []
+        for code in wanted {
+            let locale = Locale(identifier: code)
+            guard let lang = locale.language.languageCode?.identifier else { continue }
+            let region = locale.region?.identifier
+            // exact match ("pt-BR"), else any variant of the same language ("zh-Hans", "de-DE")
+            let hit = supported.first { $0 == lang + "-" + (region ?? "") }
+                ?? supported.first { $0.hasPrefix(lang + "-") || $0 == lang }
+            if let hit, !picked.contains(hit) { picked.append(hit) }
+        }
+        return Array(picked.prefix(4))
+    }()
 
     /// Recognises the text of a PDF (file or in-memory data) and returns it as Markdown:
     /// paragraphs separated by blank lines, `---` between pages.
@@ -20,10 +35,10 @@ enum LocalOCR {
             let doc: PDFDocument?
             if let url { doc = PDFDocument(url: url) } else if let data { doc = PDFDocument(data: data) } else { doc = nil }
             guard let doc else {
-                return .failure(Failure(message: tr("Can't open the PDF for OCR.", "Non riesco ad aprire il PDF per l'OCR.")))
+                return .failure(Failure(message: L("Can't open the PDF for OCR.")))
             }
             if doc.isLocked {
-                return .failure(Failure(message: tr("The PDF is password-protected.", "Il PDF è protetto da password.")))
+                return .failure(Failure(message: L("The PDF is password-protected.")))
             }
             var pages: [String] = []
             for i in 0..<doc.pageCount {
@@ -33,11 +48,11 @@ enum LocalOCR {
                     let text = try recognize(image)
                     if !text.isEmpty { pages.append(text) }
                 } catch {
-                    return .failure(Failure(message: tr("OCR failed: ", "OCR non riuscito: ") + error.localizedDescription))
+                    return .failure(Failure(message: L("OCR failed: %@", error.localizedDescription)))
                 }
             }
             guard !pages.isEmpty else {
-                return .failure(Failure(message: tr("OCR found no text in this PDF.", "L'OCR non ha trovato testo in questo PDF.")))
+                return .failure(Failure(message: L("OCR found no text in this PDF.")))
             }
             return .success(pages.joined(separator: "\n\n---\n\n") + "\n")
         }.value

@@ -66,12 +66,12 @@ struct PendingBatch: Identifiable {
 
     var title: String {
         guard items.count == 1, let item = items.first else {
-            return "\(items.count) " + tr("items selected", "elementi selezionati")
+            return L("Items selected: %d", items.count)
         }
         switch item {
         case .file(let u): return u.lastPathComponent
         case .remote(let u): return u.absoluteString
-        case .clipboard(_, let f): return tr("Clipboard", "Appunti") + " (" + f.uppercased() + ")"
+        case .clipboard(_, let f): return L("Clipboard") + " (" + f.uppercased() + ")"
         }
     }
 }
@@ -104,7 +104,7 @@ final class Job: ObservableObject, Identifiable {
         switch source {
         case .file(let u): return u.path
         case .remote(let u): return u.absoluteString
-        case .clipboard: return tr("Clipboard", "Appunti")
+        case .clipboard: return L("Clipboard")
         }
     }
 

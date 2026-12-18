@@ -8,8 +8,26 @@ final class Converter: ObservableObject {
     @Published var jobs: [Job] = []
     @Published var cliVersion: String? = nil
     @Published var cliMissing = false
-    @Published var lang: Lang = Lang.current {
-        didSet { defaults.set(lang.rawValue, forKey: "lang") }
+    /// Interface language: `Localizer.systemChoice` or a language code (see Localization.swift)
+    @Published var language: String = Localizer.shared.choice {
+        didSet { Localizer.shared.select(language) }
+    }
+
+    /// Languages the interface can use: English plus every .po catalog found
+    var languages: [Language] { Localizer.shared.available }
+
+    /// Scans the language folders again (after adding or editing a .po file)
+    func reloadLanguages() {
+        Localizer.shared.reload()
+        if language != Localizer.systemChoice, !languages.contains(where: { $0.code == language }) {
+            language = Localizer.systemChoice
+        }
+        objectWillChange.send()
+        flash(L("Languages reloaded"))
+    }
+
+    func openLanguagesFolder() {
+        Platform.openFolder(Localizer.userFolder)
     }
     @Published var appearance: Appearance = Appearance.saved {
         didSet {
@@ -99,11 +117,12 @@ final class Converter: ObservableObject {
     nonisolated static let githubURL = URL(string: "https://github.com/firecrawl/anydoc")!
     nonisolated static let installCommand = "npm install -g @firecrawl/anydoc"
     nonisolated static let author = "@CriTrip"
+    nonisolated static let translateURL = URL(string: "https://github.com/critrip/anydoc-nice-gui/blob/main/TRANSLATING.md")!
 
     /// anydoc status for the header
     var status: String {
-        if cliMissing { return tr("anydoc not found", "anydoc non trovato") }
-        if !isReady { return tr("Looking for anydoc…", "Cerco anydoc…") }
+        if cliMissing { return L("anydoc not found") }
+        if !isReady { return L("Looking for anydoc…") }
         return "anydoc " + (cliVersion ?? "")
     }
 
@@ -128,8 +147,7 @@ final class Converter: ObservableObject {
             return u
         }
         guard !links.isEmpty, links.count == parts.count else {
-            return tr("Enter one or more links starting with http:// or https://",
-                      "Scrivi uno o più link che iniziano con http:// o https://")
+            return L("Enter one or more links starting with http:// or https://")
         }
         add(sources: links.map { .remote($0) })
         return nil
@@ -139,8 +157,7 @@ final class Converter: ObservableObject {
     func pasteFromClipboard() {
         let items = Platform.clipboardSources()
         if items.isEmpty {
-            flash(tr("Nothing to convert in the clipboard: copy files, a link or formatted text (e.g. from Word).",
-                     "Niente da convertire negli appunti: copia dei file, un link o del testo formattato (es. da Word)."))
+            flash(L("Nothing to convert in the clipboard: copy files, a link or formatted text (e.g. from Word)."))
         } else {
             add(sources: items)
         }
@@ -161,10 +178,10 @@ final class Converter: ObservableObject {
             mode = .nextToOriginal
         } else {
             let expanded = (path.trimmingCharacters(in: .whitespacesAndNewlines) as NSString).expandingTildeInPath
-            guard expanded.hasPrefix("/") else { return tr("Enter an absolute path (e.g. ~/Documents/markdown)", "Inserisci un percorso assoluto (es. ~/Documents/markdown)") }
+            guard expanded.hasPrefix("/") else { return L("Enter an absolute path (e.g. ~/Documents/markdown)") }
             let dir = URL(fileURLWithPath: expanded, isDirectory: true)
             do { try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true) }
-            catch { return tr("Can't create the folder: ", "Non riesco a creare la cartella: ") + error.localizedDescription }
+            catch { return L("Can't create the folder: %@", error.localizedDescription) }
             outDir = dir
             mode = .folder(dir, keepStructure: keepStructure)
         }
@@ -224,7 +241,7 @@ final class Converter: ObservableObject {
     private static func clipboardName() -> String {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd HH-mm-ss"
-        return tr("Clipboard", "Appunti") + " " + f.string(from: Date())
+        return L("Clipboard") + " " + f.string(from: Date())
     }
 
     // MARK: Queue commands
@@ -266,10 +283,10 @@ final class Converter: ObservableObject {
     var summary: String {
         guard !jobs.isEmpty else { return "" }
         func count(_ s: JobState) -> Int { jobs.filter { $0.state == s }.count }
-        var s = "\(count(.done)) " + tr("converted", "convertiti")
-            + " · \(count(.failed)) " + tr("errors", "errori")
-            + " · \(count(.waiting) + count(.running)) " + tr("queued", "in coda")
-        if count(.skipped) > 0 { s += " · \(count(.skipped)) " + tr("skipped", "saltati") }
+        var s = L("Converted: %d", count(.done))
+            + " · " + L("Errors: %d", count(.failed))
+            + " · " + L("Queued: %d", count(.waiting) + count(.running))
+        if count(.skipped) > 0 { s += " · " + L("Skipped: %d", count(.skipped)) }
         return s
     }
 
@@ -291,7 +308,7 @@ final class Converter: ObservableObject {
     }
 
     private func convert(_ job: Job) async {
-        guard let cli else { job.state = .failed; job.message = tr("anydoc not found", "anydoc non trovato"); return }
+        guard let cli else { job.state = .failed; job.message = L("anydoc not found"); return }
         let dest = Self.unique(job.destination, excluding: reserved)
         reserved.insert(dest.path)
         defer { reserved.remove(dest.path) }
@@ -300,7 +317,7 @@ final class Converter: ObservableObject {
                                                     withIntermediateDirectories: true)
         } catch {
             job.state = .failed
-            job.message = tr("Can't create the folder: ", "Impossibile creare la cartella: ") + error.localizedDescription
+            job.message = L("Can't create the folder: %@", error.localizedDescription)
             return
         }
         let input: AnydocCLI.Input
@@ -310,7 +327,7 @@ final class Converter: ObservableObject {
         case .clipboard(let d, let format):
             input = .data(d, format: format)
         case .remote(let u):
-            job.message = tr("Downloading…", "Scarico…")
+            job.message = L("Downloading…")
             switch await Self.download(u) {
             case .failure(let e):
                 job.state = .failed
@@ -345,7 +362,7 @@ final class Converter: ObservableObject {
         // from the clipboard back to the clipboard: the Markdown is ready to paste
         if case .clipboard = job.source {
             Platform.copyToClipboard(contentsOf: dest)
-            flash(tr("Markdown copied to the clipboard", "Markdown copiato negli appunti"))
+            flash(L("Markdown copied to the clipboard"))
         }
         job.message = dest.path
     }
@@ -359,7 +376,7 @@ final class Converter: ObservableObject {
         }
         let result = await LocalOCR.markdown(fileAt: url, data: data) { page, total in
             Task { @MainActor in
-                job.message = tr("OCR on this Mac: page \(page) of \(total)…", "OCR sul Mac: pagina \(page) di \(total)…")
+                job.message = L("OCR on this Mac: page %d of %d…", page, total)
             }
         }
         switch result {
@@ -370,7 +387,7 @@ final class Converter: ObservableObject {
                 try md.write(to: output, atomically: true, encoding: .utf8)
                 return nil
             } catch {
-                return tr("Can't write the file: ", "Non riesco a scrivere il file: ") + error.localizedDescription
+                return L("Can't write the file: %@", error.localizedDescription)
             }
         }
     }
@@ -384,18 +401,17 @@ final class Converter: ObservableObject {
         do {
             let (data, resp) = try await URLSession.shared.data(for: req)
             if let http = resp as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-                return .failure(.init(text: tr("Download failed: HTTP ", "Download non riuscito: HTTP ") + "\(http.statusCode)"))
+                return .failure(.init(text: L("Download failed: HTTP %d", http.statusCode)))
             }
             let mime = (resp.mimeType ?? "").lowercased()
             if mime == "text/html" || mime == "application/xhtml+xml" {
-                return .failure(.init(text: tr("This link is a web page, not a document: anydoc converts files like PDF, Word or Excel.",
-                                               "Questo link è una pagina web, non un documento: anydoc converte file come PDF, Word o Excel.")))
+                return .failure(.init(text: L("This link is a web page, not a document: anydoc converts files like PDF, Word or Excel.")))
             }
             // CSV has no signature: anydoc needs to be told
             let isCSV = mime == "text/csv" || url.pathExtension.lowercased() == "csv"
             return .success((data, isCSV ? "csv" : nil))
         } catch {
-            return .failure(.init(text: tr("Download failed: ", "Download non riuscito: ") + error.localizedDescription))
+            return .failure(.init(text: L("Download failed: %@", error.localizedDescription)))
         }
     }
 

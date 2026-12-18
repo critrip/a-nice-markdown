@@ -1,0 +1,486 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AnyDoc Nice Gui\n"
+"Report-Msgid-Bugs-To: https://github.com/critrip/anydoc-nice-gui/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: Sources/AnyDocNiceGui/Core/AnydocCLI.swift:80
+msgid "Scanned PDF (image-only pages): turn on OCR to convert it."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/AnydocCLI.swift:84
+#, c-format
+msgid "anydoc exited with code %d"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:26
+msgid "Languages reloaded"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:124 Sources/AnyDocNiceGui/Core/Converter.swift:311
+msgid "anydoc not found"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:125
+msgid "Looking for anydoc…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:150 Sources/AnyDocNiceGui/UI/ContentView.swift:420
+msgid "Enter one or more links starting with http:// or https://"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:160
+msgid "Nothing to convert in the clipboard: copy files, a link or formatted text (e.g. from Word)."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:181
+msgid "Enter an absolute path (e.g. ~/Documents/markdown)"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:184 Sources/AnyDocNiceGui/Core/Converter.swift:320
+#, c-format
+msgid "Can't create the folder: %@"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:244 Sources/AnyDocNiceGui/Core/Job.swift:74 Sources/AnyDocNiceGui/Core/Job.swift:107
+msgid "Clipboard"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:286
+#, c-format
+msgid "Converted: %d"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:287
+#, c-format
+msgid "Errors: %d"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:288
+#, c-format
+msgid "Queued: %d"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:289
+#, c-format
+msgid "Skipped: %d"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:330
+msgid "Downloading…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:365
+msgid "Markdown copied to the clipboard"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:379
+#, c-format
+msgid "OCR on this Mac: page %d of %d…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:390
+#, c-format
+msgid "Can't write the file: %@"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:404
+#, c-format
+msgid "Download failed: HTTP %d"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:408
+msgid "This link is a web page, not a document: anydoc converts files like PDF, Word or Excel."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Converter.swift:414
+#, c-format
+msgid "Download failed: %@"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Job.swift:69
+#, c-format
+msgid "Items selected: %d"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Localization.swift:155 Sources/AnyDocNiceGui/Platform/Platform.swift:37 Sources/AnyDocNiceGui/UI/ContentView.swift:397 Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:57
+msgid "Convert"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Core/Localization.swift:160 Sources/AnyDocNiceGui/UI/ContentView.swift:222
+#, c-format
+msgid "Convert %d"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:38
+msgid "Can't open the PDF for OCR."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:41
+msgid "The PDF is password-protected."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:51
+#, c-format
+msgid "OCR failed: %@"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Platform/LocalOCR.swift:55
+msgid "OCR found no text in this PDF."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Platform/Platform.swift:47
+msgid "Choose"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Platform/Platform.swift:86
+#, c-format
+msgid "by %@"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/Platform/Platform.swift:87
+msgid "An independent desktop app for anydoc, the document converter by Firecrawl"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:28
+msgid "About AnyDoc Nice Gui"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:31
+msgid "Convert Files or Folders…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:33
+msgid "Convert from Link…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:35
+msgid "Convert Clipboard"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:39
+msgid "Open Last Destination"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:41
+msgid "Start Conversion"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:41
+msgid "Pause Conversion"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:44
+msgid "Clear Finished"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:48 Sources/AnyDocNiceGui/UI/SettingsView.swift:10
+msgid "Appearance"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:49 Sources/AnyDocNiceGui/UI/SettingsView.swift:11
+msgid "Automatic"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:50 Sources/AnyDocNiceGui/UI/ContentView.swift:81 Sources/AnyDocNiceGui/UI/SettingsView.swift:12
+msgid "Light"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:51 Sources/AnyDocNiceGui/UI/ContentView.swift:82 Sources/AnyDocNiceGui/UI/SettingsView.swift:13
+msgid "Dark"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:53 Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:54 Sources/AnyDocNiceGui/UI/SettingsView.swift:16
+msgid "Language"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:60
+msgid "Open Languages Folder…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/AnyDocNiceGuiApp.swift:61 Sources/AnyDocNiceGui/UI/SettingsView.swift:21
+msgid "Reload Languages"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:77
+msgid "Open anydoc on GitHub"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:80
+msgid "Automatic (follows macOS)"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:93 Sources/AnyDocNiceGui/UI/ContentView.swift:94
+msgid "Settings"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:115
+msgid "Drop files, folders or links here"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:126
+msgid "Choose files or folders…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:141
+msgid "Drop more files, folders or links"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:148
+msgid "Choose…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:159 Sources/AnyDocNiceGui/UI/ContentView.swift:163
+msgid "Paste"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:164
+msgid "Convert what's in the clipboard: copied files, links or formatted text (⇧⌘V)"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:169
+msgid "Link"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:173 Sources/AnyDocNiceGui/UI/ContentView.swift:379
+msgid "Convert from a link"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:174
+msgid "Convert a document from a link (⌘L)"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:189
+msgid "Empty queue"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:191
+msgid "Clear finished"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:230
+msgid "Pause"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:241
+msgid "With Firecrawl OCR, scanned PDFs are uploaded in full to Firecrawl. Don't use it with confidential documents."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:247 Sources/AnyDocNiceGui/UI/SettingsView.swift:27
+msgid "OCR for scanned PDFs"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:251 Sources/AnyDocNiceGui/UI/SettingsView.swift:28
+msgid "Off"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:252 Sources/AnyDocNiceGui/UI/SettingsView.swift:29
+msgid "On this Mac"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:259
+msgid "Off: scanned PDFs fail · On this Mac: macOS reads them, nothing is uploaded · Firecrawl: uploaded in full"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:262
+msgid "OCR settings…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:270
+msgid "Open last destination"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:320
+msgid "anydoc is not installed"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:323
+msgid "AnyDoc Nice Gui needs the anydoc command-line tool. Install it with Node.js:"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:334
+msgid "Copy command"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:344 Sources/AnyDocNiceGui/UI/SettingsView.swift:64
+msgid "Check again"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:349
+msgid "Open on GitHub"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:388
+msgid "Links to PDF, Word, Excel, PowerPoint… files. One per line. Web pages are not supported."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/ContentView.swift:394 Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:54
+msgid "Cancel"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/JobRow.swift:29
+msgid "Remove from list"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/JobRow.swift:33
+msgid "Open"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/JobRow.swift:35
+msgid "Copy Markdown"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/JobRow.swift:40
+msgid "Show in Finder"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/JobRow.swift:54
+msgid "Queued"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/JobRow.swift:55
+msgid "Converting…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/JobRow.swift:58
+msgid "Unsupported format"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:13
+msgid "Where should the Markdown go?"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:25
+msgid "In a folder I choose"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:26
+msgid "The folder is created if it doesn't exist."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:34
+msgid "Next to each original file"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:35
+msgid "Each .md is saved in the same folder as its source file."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:39
+msgid "Links and clipboard content are always saved in a folder."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:79
+msgid "Browse…"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:86
+msgid "Recreate the folder structure"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:90
+msgid "Clients/Quotes/offer.docx → <folder>/Clients/Quotes/offer.md"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SaveOptionsView.swift:91
+msgid "All .md files go straight into the folder (duplicates become “name (2).md”)."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:9
+msgid "General"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:20
+msgid "Open Languages Folder"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:23
+msgid "Help translate"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:30
+msgid "Firecrawl (online)"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:40
+msgid "Parse mode"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:41
+msgid "Auto"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:42
+msgid "Fast"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:48
+msgid "Firecrawl API key"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:49
+msgid "optional"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:50
+msgid "Firecrawl server"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:53
+msgid "Firecrawl OCR"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:55
+msgid "Used only when OCR is set to Firecrawl, which never turns on by itself: each time the app starts it is back to the last choice between Off and On this Mac. The API key is kept in the macOS Keychain. Set your own server to use a self-hosted Firecrawl, so documents never leave your network."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:60
+msgid "Status"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:66
+msgid "anydoc on GitHub"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:70
+msgid "About"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:71
+#, c-format
+msgid "Version %@"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:72
+msgid "Author"
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:84
+msgid "anydoc reads the text of PDFs on your Mac. Scanned PDFs (pages that are only images) have no text and fail."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:86
+msgid "Scanned PDFs are read by macOS (Vision) on this Mac: nothing is uploaded. Plain text, page by page, without tables or layout."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:88
+msgid "Scanned PDFs are uploaded in full to Firecrawl Parse. Don't use it with confidential documents."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:94
+msgid "Extracts the text and uses OCR only where needed."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:95
+msgid "Extracts text only, no OCR: quickest."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:96
+msgid "Runs OCR on every page: slowest, for difficult scans."
+msgstr ""
+
+#: Sources/AnyDocNiceGui/UI/SettingsView.swift:106
+msgid "System Default"
+msgstr ""

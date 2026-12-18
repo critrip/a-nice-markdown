@@ -18,4 +18,8 @@ First public release, for macOS 14 and later.
 - OCR for scanned PDFs: on the Mac with Apple Vision, or through Firecrawl Parse.
 - Firecrawl settings: parse mode, API key in the Keychain, custom server.
 - anydoc installation check with a link to its GitHub page.
-- Light, dark and automatic appearance; English and Italian interface.
+- Light, dark and automatic appearance.
+- Interface in English, Italian, Spanish, French, German, Portuguese (Brazil), Russian and Chinese (Simplified),
+  from gettext `.po` files. Extra or updated `.po` files can be added by users without rebuilding the app.
+- Local OCR recognises the interface and macOS languages.
+- Universal app for Apple silicon and Intel Macs.
