@@ -1,0 +1,417 @@
+import Foundation
+
+/// App state: file queue, save options, conversion.
+@MainActor
+final class Converter: ObservableObject {
+    static let shared = Converter()
+
+    @Published var jobs: [Job] = []
+    @Published var cliVersion: String? = nil
+    @Published var cliMissing = false
+    @Published var lang: Lang = Lang.current {
+        didSet { defaults.set(lang.rawValue, forKey: "lang") }
+    }
+    @Published var appearance: Appearance = Appearance.saved {
+        didSet {
+            defaults.set(appearance.rawValue, forKey: "appearance")
+            Platform.apply(appearance)
+        }
+    }
+    /// Queue paused: waiting files only start with Play
+    @Published var paused = false
+    /// Above this many files a batch doesn't start by itself: Play is needed
+    nonisolated static let autoStartLimit = 10
+    @Published var isReady = false
+    /// OCR for scanned PDFs. Only off/local is remembered: Firecrawl never turns on by itself
+    /// (privacy), it has to be chosen again at every launch.
+    @Published var ocrMode: OCRMode = OCRMode.saved {
+        didSet { if ocrMode != .firecrawl { defaults.set(ocrMode.rawValue, forKey: "ocrMode") } }
+    }
+    @Published var parseMode: ParseMode = ParseMode(rawValue: UserDefaults.standard.string(forKey: "parseMode") ?? "") ?? .auto {
+        didSet { defaults.set(parseMode.rawValue, forKey: "parseMode") }
+    }
+    /// Firecrawl self-hosted (vuoto = https://api.firecrawl.dev)
+    @Published var apiURL: String = UserDefaults.standard.string(forKey: "apiURL") ?? "" {
+        didSet { defaults.set(apiURL, forKey: "apiURL") }
+    }
+    /// Firecrawl API key, stored in the macOS Keychain (empty = keyless)
+    @Published var apiKey: String = Platform.keychainRead("firecrawl-api-key") ?? "" {
+        didSet { Platform.keychainWrite("firecrawl-api-key", apiKey) }
+    }
+    @Published var pending: PendingBatch? = nil
+    /// Short notice at the bottom of the window (e.g. "Nothing to convert in the clipboard")
+    @Published var notice: String? = nil
+    /// Shows the "Convert from a link" field
+    @Published var urlEntry = false
+
+    @Published var saveNextToOriginal: Bool {
+        didSet { defaults.set(saveNextToOriginal, forKey: "saveNextToOriginal") }
+    }
+    @Published var keepStructure: Bool {
+        didSet { defaults.set(keepStructure, forKey: "keepStructure") }
+    }
+    @Published var outDir: URL {
+        didSet { defaults.set(outDir.path, forKey: "outDir") }
+    }
+
+    private let defaults = UserDefaults.standard
+    private var cli: AnydocCLI.Location?
+    private var running = 0
+    /// Destinations already taken by running conversions: stops two files with the
+    /// same name, converted in parallel, from ending up in the same .md
+    private var reserved: Set<String> = []
+    private let maxConcurrent = 3
+
+    init() {
+        let d = UserDefaults.standard
+        saveNextToOriginal = d.bool(forKey: "saveNextToOriginal")
+        keepStructure = d.object(forKey: "keepStructure") as? Bool ?? true
+        if let p = d.string(forKey: "outDir") {
+            outDir = URL(fileURLWithPath: p, isDirectory: true)
+        } else {
+            outDir = FileManager.default.homeDirectoryForCurrentUser
+                .appendingPathComponent("Downloads/anydoc-md", isDirectory: true)
+        }
+        Task { await setup() }
+        let saved = appearance
+        DispatchQueue.main.async { Platform.apply(saved) }
+    }
+
+    private func setup() async {
+        isReady = false
+        cliMissing = false
+        guard let loc = await AnydocCLI.locate() else {
+            cliMissing = true
+            return
+        }
+        cli = loc
+        cliMissing = false
+        isReady = true
+        cliVersion = await AnydocCLI.version(loc)
+        pump()
+    }
+
+    /// Checks again whether anydoc is installed (after installing it, without restarting the app)
+    func recheck() {
+        Task { await setup() }
+    }
+
+    nonisolated static let githubURL = URL(string: "https://github.com/firecrawl/anydoc")!
+    nonisolated static let installCommand = "npm install -g @firecrawl/anydoc"
+    nonisolated static let author = "@CriTrip"
+
+    /// anydoc status for the header
+    var status: String {
+        if cliMissing { return tr("anydoc not found", "anydoc non trovato") }
+        if !isReady { return tr("Looking for anydoc…", "Cerco anydoc…") }
+        return "anydoc " + (cliVersion ?? "")
+    }
+
+    // MARK: New items
+
+    /// Files, folders or links dropped or chosen: open the save-options sheet.
+    func add(_ urls: [URL]) {
+        add(sources: urls.map(Source.from))
+    }
+
+    func add(sources: [Source]) {
+        guard !sources.isEmpty else { return }
+        pending = PendingBatch(items: (pending?.items ?? []) + sources)
+        Platform.activate()
+    }
+
+    /// Typed links (one or more, separated by spaces or new lines). Returns an error or nil.
+    func addLinks(_ text: String) -> String? {
+        let parts = text.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        let links = parts.compactMap { s -> URL? in
+            guard let u = URL(string: s), ["http", "https"].contains(u.scheme?.lowercased() ?? ""), u.host != nil else { return nil }
+            return u
+        }
+        guard !links.isEmpty, links.count == parts.count else {
+            return tr("Enter one or more links starting with http:// or https://",
+                      "Scrivi uno o più link che iniziano con http:// o https://")
+        }
+        add(sources: links.map { .remote($0) })
+        return nil
+    }
+
+    /// Converts what's in the clipboard: files copied in Finder, links, formatted text (RTF)
+    func pasteFromClipboard() {
+        let items = Platform.clipboardSources()
+        if items.isEmpty {
+            flash(tr("Nothing to convert in the clipboard: copy files, a link or formatted text (e.g. from Word).",
+                     "Niente da convertire negli appunti: copia dei file, un link o del testo formattato (es. da Word)."))
+        } else {
+            add(sources: items)
+        }
+    }
+
+    func flash(_ text: String) {
+        notice = text
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
+            if self?.notice == text { self?.notice = nil }
+        }
+    }
+
+    /// Confirmation from the options sheet. Returns an error message or nil.
+    func confirm(path: String) -> String? {
+        guard let batch = pending else { return nil }
+        let mode: SaveMode
+        if saveNextToOriginal && batch.onlyFiles {
+            mode = .nextToOriginal
+        } else {
+            let expanded = (path.trimmingCharacters(in: .whitespacesAndNewlines) as NSString).expandingTildeInPath
+            guard expanded.hasPrefix("/") else { return tr("Enter an absolute path (e.g. ~/Documents/markdown)", "Inserisci un percorso assoluto (es. ~/Documents/markdown)") }
+            let dir = URL(fileURLWithPath: expanded, isDirectory: true)
+            do { try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true) }
+            catch { return tr("Can't create the folder: ", "Non riesco a creare la cartella: ") + error.localizedDescription }
+            outDir = dir
+            mode = .folder(dir, keepStructure: keepStructure)
+        }
+        pending = nil
+        enqueue(batch.items, mode: mode)
+        return nil
+    }
+
+    func cancelPending() { pending = nil }
+
+    private func enqueue(_ items: [Source], mode: SaveMode) {
+        let fm = FileManager.default
+        var new: [Job] = []
+        for item in items {
+            let url: URL
+            switch item {
+            case .file(let u): url = u
+            case .remote(let u):
+                new.append(Job(source: item, rel: Self.linkName(u), mode: mode))
+                continue
+            case .clipboard:
+                new.append(Job(source: item, rel: Self.clipboardName(), mode: mode))
+                continue
+            }
+            var isDir: ObjCBool = false
+            guard fm.fileExists(atPath: url.path, isDirectory: &isDir) else { continue }
+            if isDir.boolValue {
+                let root = url.standardizedFileURL
+                let base = root.path.hasSuffix("/") ? root.path : root.path + "/"
+                guard let en = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey],
+                                             options: [.skipsHiddenFiles, .skipsPackageDescendants]) else { continue }
+                for case let f as URL in en {
+                    guard (try? f.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { continue }
+                    if f.lastPathComponent.hasPrefix("~$") { continue } // Office lock file
+                    let p = f.standardizedFileURL.path
+                    let inside = p.hasPrefix(base) ? String(p.dropFirst(base.count)) : f.lastPathComponent
+                    new.append(Job(source: .file(f), rel: root.lastPathComponent + "/" + inside, mode: mode))
+                }
+            } else if !url.lastPathComponent.hasPrefix("~$") {
+                new.append(Job(source: .file(url), rel: url.lastPathComponent, mode: mode))
+            }
+        }
+        jobs.append(contentsOf: new)
+        if new.filter({ $0.state == .waiting }).count > Self.autoStartLimit { paused = true }
+        pump()
+    }
+
+    /// "https://example.com/docs/report.pdf" → "example.com/report.pdf"
+    private static func linkName(_ u: URL) -> String {
+        var name = u.lastPathComponent.removingPercentEncoding ?? u.lastPathComponent
+        if name.isEmpty || name == "/" { name = u.host ?? "link" }
+        name = name.replacingOccurrences(of: ":", with: "-")
+        return (u.host ?? "link") + "/" + name
+    }
+
+    /// "Clipboard 2026-12-18 10-42-05"
+    private static func clipboardName() -> String {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd HH-mm-ss"
+        return tr("Clipboard", "Appunti") + " " + f.string(from: Date())
+    }
+
+    // MARK: Queue commands
+
+    var waitingCount: Int { jobs.filter { $0.state == .waiting }.count }
+    var hasActiveWork: Bool { jobs.contains { $0.state == .waiting || $0.state == .running } }
+
+    /// Batch progress: finished files / files to convert (0…1)
+    var progress: Double {
+        let todo = jobs.filter { $0.state != .skipped }
+        guard !todo.isEmpty else { return 0 }
+        return Double(todo.filter { $0.state == .done || $0.state == .failed }.count) / Double(todo.count)
+    }
+
+    func start() {
+        paused = false
+        pump()
+    }
+
+    /// Pauses the queue: running conversions finish, the others wait
+    func pause() { paused = true }
+
+    func togglePlay() { paused ? start() : pause() }
+
+    func remove(_ job: Job) {
+        guard job.state != .running else { return }
+        jobs.removeAll { $0.id == job.id }
+    }
+
+    /// Removes every file that hasn't started yet
+    func clearQueue() {
+        jobs.removeAll { $0.state == .waiting }
+    }
+
+    func clearFinished() {
+        jobs.removeAll { $0.state != .waiting && $0.state != .running }
+    }
+
+    var summary: String {
+        guard !jobs.isEmpty else { return "" }
+        func count(_ s: JobState) -> Int { jobs.filter { $0.state == s }.count }
+        var s = "\(count(.done)) " + tr("converted", "convertiti")
+            + " · \(count(.failed)) " + tr("errors", "errori")
+            + " · \(count(.waiting) + count(.running)) " + tr("queued", "in coda")
+        if count(.skipped) > 0 { s += " · \(count(.skipped)) " + tr("skipped", "saltati") }
+        return s
+    }
+
+    // MARK: Queue
+
+    private func pump() {
+        guard cli != nil, !paused else { return }
+        while running < maxConcurrent, let job = jobs.first(where: { $0.state == .waiting }) {
+            running += 1
+            job.state = .running
+            objectWillChange.send()
+            Task {
+                await convert(job)
+                running -= 1
+                objectWillChange.send()
+                pump()
+            }
+        }
+    }
+
+    private func convert(_ job: Job) async {
+        guard let cli else { job.state = .failed; job.message = tr("anydoc not found", "anydoc non trovato"); return }
+        let dest = Self.unique(job.destination, excluding: reserved)
+        reserved.insert(dest.path)
+        defer { reserved.remove(dest.path) }
+        do {
+            try FileManager.default.createDirectory(at: dest.deletingLastPathComponent(),
+                                                    withIntermediateDirectories: true)
+        } catch {
+            job.state = .failed
+            job.message = tr("Can't create the folder: ", "Impossibile creare la cartella: ") + error.localizedDescription
+            return
+        }
+        let input: AnydocCLI.Input
+        switch job.source {
+        case .file(let u):
+            input = .path(u.path)
+        case .clipboard(let d, let format):
+            input = .data(d, format: format)
+        case .remote(let u):
+            job.message = tr("Downloading…", "Scarico…")
+            switch await Self.download(u) {
+            case .failure(let e):
+                job.state = .failed
+                job.message = e.text
+                return
+            case .success(let (data, format)):
+                job.message = ""
+                input = .data(data, format: format)
+            }
+        }
+        let firecrawl = ocrMode == .firecrawl ? AnydocCLI.OCR(parseMode: parseMode, apiKey: apiKey, apiURL: apiURL) : nil
+        if var failure = await AnydocCLI.convert(cli, input: input, output: dest, ocr: firecrawl) {
+            if failure.needsOCR, ocrMode == .local {
+                // scanned PDF: OCR on the Mac with Vision
+                if let error = await localOCR(job, input: input, output: dest) {
+                    failure = AnydocCLI.Failure(message: error)
+                } else {
+                    finish(job, dest)
+                    return
+                }
+            }
+            job.state = .failed
+            job.message = failure.message
+        } else {
+            finish(job, dest)
+        }
+    }
+
+    private func finish(_ job: Job, _ dest: URL) {
+        job.output = dest
+        job.state = .done
+        // from the clipboard back to the clipboard: the Markdown is ready to paste
+        if case .clipboard = job.source {
+            Platform.copyToClipboard(contentsOf: dest)
+            flash(tr("Markdown copied to the clipboard", "Markdown copiato negli appunti"))
+        }
+        job.message = dest.path
+    }
+
+    /// Local OCR (Vision) of a scanned PDF: writes the .md to `output`. Returns nil or the error.
+    private func localOCR(_ job: Job, input: AnydocCLI.Input, output: URL) async -> String? {
+        let url: URL?, data: Data?
+        switch input {
+        case .path(let p): url = URL(fileURLWithPath: p); data = nil
+        case .data(let d, _): url = nil; data = d
+        }
+        let result = await LocalOCR.markdown(fileAt: url, data: data) { page, total in
+            Task { @MainActor in
+                job.message = tr("OCR on this Mac: page \(page) of \(total)…", "OCR sul Mac: pagina \(page) di \(total)…")
+            }
+        }
+        switch result {
+        case .failure(let f):
+            return f.message
+        case .success(let md):
+            do {
+                try md.write(to: output, atomically: true, encoding: .utf8)
+                return nil
+            } catch {
+                return tr("Can't write the file: ", "Non riesco a scrivere il file: ") + error.localizedDescription
+            }
+        }
+    }
+
+    struct DownloadError: Error { let text: String }
+
+    /// Downloads a link into memory. Web pages are rejected: anydoc converts documents, not websites.
+    private static func download(_ url: URL) async -> Result<(Data, String?), DownloadError> {
+        var req = URLRequest(url: url, timeoutInterval: 60)
+        req.setValue("AnyDocNiceGui", forHTTPHeaderField: "User-Agent")
+        do {
+            let (data, resp) = try await URLSession.shared.data(for: req)
+            if let http = resp as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+                return .failure(.init(text: tr("Download failed: HTTP ", "Download non riuscito: HTTP ") + "\(http.statusCode)"))
+            }
+            let mime = (resp.mimeType ?? "").lowercased()
+            if mime == "text/html" || mime == "application/xhtml+xml" {
+                return .failure(.init(text: tr("This link is a web page, not a document: anydoc converts files like PDF, Word or Excel.",
+                                               "Questo link è una pagina web, non un documento: anydoc converte file come PDF, Word o Excel.")))
+            }
+            // CSV has no signature: anydoc needs to be told
+            let isCSV = mime == "text/csv" || url.pathExtension.lowercased() == "csv"
+            return .success((data, isCSV ? "csv" : nil))
+        } catch {
+            return .failure(.init(text: tr("Download failed: ", "Download non riuscito: ") + error.localizedDescription))
+        }
+    }
+
+    /// Never overwrites: "name.md" → "name (2).md" …
+    static func unique(_ url: URL, excluding taken: Set<String> = []) -> URL {
+        let fm = FileManager.default
+        func free(_ u: URL) -> Bool { !fm.fileExists(atPath: u.path) && !taken.contains(u.path) }
+        guard !free(url) else { return url }
+        let dir = url.deletingLastPathComponent()
+        let name = url.deletingPathExtension().lastPathComponent
+        let ext = url.pathExtension
+        var i = 2
+        while true {
+            let c = dir.appendingPathComponent("\(name) (\(i)).\(ext)")
+            if free(c) { return c }
+            i += 1
+        }
+    }
+}

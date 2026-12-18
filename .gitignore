@@ -1,0 +1,8 @@
+# Swift Package Manager build output and the packaged app
+.build/
+.swiftpm/
+*.app
+build.log
+
+# macOS
+.DS_Store
