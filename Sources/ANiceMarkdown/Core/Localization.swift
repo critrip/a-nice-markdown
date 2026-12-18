@@ -21,10 +21,7 @@ struct Language: Identifiable, Hashable {
 
 /// Loads .po catalogs and translates interface strings. Safe to call from any thread.
 final class Localizer: @unchecked Sendable {
-    static let shared: Localizer = {
-        Platform.migrateFromPreviousName()
-        return Localizer()
-    }()
+    static let shared = Localizer()
 
     /// UserDefaults value meaning "follow the macOS language"
     static let systemChoice = "system"
@@ -36,12 +33,6 @@ final class Localizer: @unchecked Sendable {
     private(set) var available: [Language] = [.english]
 
     private init() {
-        // 1.0 previews stored "lang" = en / it
-        if UserDefaults.standard.string(forKey: Self.defaultsKey) == nil,
-           let old = UserDefaults.standard.string(forKey: "lang") {
-            UserDefaults.standard.set(old == "it" ? "it_IT" : Self.systemChoice, forKey: Self.defaultsKey)
-            UserDefaults.standard.removeObject(forKey: "lang")
-        }
         reload()
     }
 

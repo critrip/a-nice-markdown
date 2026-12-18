@@ -3,10 +3,7 @@ import Foundation
 /// App state: file queue, save options, conversion.
 @MainActor
 final class Converter: ObservableObject {
-    static let shared: Converter = {
-        Platform.migrateFromPreviousName()
-        return Converter()
-    }()
+    static let shared = Converter()
 
     @Published var jobs: [Job] = []
     @Published var cliVersion: String? = nil

@@ -130,39 +130,13 @@ enum Platform {
     /// The app icon (from the bundle), for the window header
     static var appIcon: NSImage { NSApp.applicationIconImage ?? NSImage() }
 
-    // MARK: Previous name
-
-    /// Bundle identifier used before the app was renamed from "AnyDoc Nice Gui"
-    private static let previousBundleID = "com.anydocnicegui.converter"
-    private static let migrationLock = NSLock()
-    private static var migrationDone = false
-
-    /// Copies settings and the Firecrawl key saved under the previous name, once, if there are none yet
-    static func migrateFromPreviousName() {
-        migrationLock.lock(); defer { migrationLock.unlock() }
-        guard !migrationDone else { return }
-        migrationDone = true
-        let defaults = UserDefaults.standard
-        guard defaults.bool(forKey: "migratedFromPreviousName") == false else { return }
-        if let old = defaults.persistentDomain(forName: previousBundleID) {
-            for (key, value) in old where defaults.object(forKey: key) == nil {
-                defaults.set(value, forKey: key)
-            }
-        }
-        let account = "firecrawl-api-key"
-        if keychainRead(account) == nil, let key = keychainRead(account, service: previousBundleID) {
-            keychainWrite(account, key)
-        }
-        defaults.set(true, forKey: "migratedFromPreviousName")
-    }
-
     // MARK: Keychain
 
     private static let keychainService = "com.critrip.anicemarkdown"
 
-    static func keychainRead(_ account: String, service: String = keychainService) -> String? {
+    static func keychainRead(_ account: String) -> String? {
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-                                kSecAttrService as String: service,
+                                kSecAttrService as String: keychainService,
                                 kSecAttrAccount as String: account,
                                 kSecReturnData as String: true,
                                 kSecMatchLimit as String: kSecMatchLimitOne]
