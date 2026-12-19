@@ -44,6 +44,17 @@ struct ContentView: View {
         .sheet(item: $conv.pending) { batch in
             SaveOptionsView(batch: batch).environmentObject(conv)
         }
+        .alert(L("Some Markdown files already exist"),
+               isPresented: Binding(get: { conv.existingPrompt != nil }, set: { _ in }),
+               presenting: conv.existingPrompt) { _ in
+            Button(L("Replace")) { conv.resolveExisting(replace: true) }
+            Button(L("Keep Both")) { conv.resolveExisting(replace: false) }
+                .keyboardShortcut(.defaultAction)
+            Button(L("Cancel"), role: .cancel) { conv.resolveExisting(replace: nil) }
+        } message: { prompt in
+            Text(L("Already in the destination: %d (e.g. “%@”). Replace them, or keep both and number the new ones (“name (2).md”)?",
+                   prompt.conflicting.count, prompt.conflicting.first?.destination.lastPathComponent ?? ""))
+        }
     }
 
     // MARK: Header

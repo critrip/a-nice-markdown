@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- When a Markdown file with the same name already exists, the app asks whether to replace it or keep both
+  (the new file becomes `name (2).md`). The save sheet also offers *Keep both* or *Replace* as a fixed choice.
+  An existing file is replaced only after the new conversion succeeds, so a failed conversion never loses it.
+
 ## [1.0.0] - 2026-12-18
 
 First public release, for macOS 14 and later.

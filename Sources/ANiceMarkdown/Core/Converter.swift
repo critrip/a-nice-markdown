@@ -68,6 +68,12 @@ final class Converter: ObservableObject {
     @Published var keepStructure: Bool {
         didSet { defaults.set(keepStructure, forKey: "keepStructure") }
     }
+    /// What to do when a .md with the same name already exists
+    @Published var existingFiles: ExistingFiles = ExistingFiles.saved {
+        didSet { defaults.set(existingFiles.rawValue, forKey: "existingFiles") }
+    }
+    /// Batch waiting for "Replace" or "Keep Both" (shown as an alert)
+    @Published var existingPrompt: ExistingFilesPrompt? = nil
     @Published var outDir: URL {
         didSet { defaults.set(outDir.path, forKey: "outDir") }
     }
@@ -186,13 +192,57 @@ final class Converter: ObservableObject {
             mode = .folder(dir, keepStructure: keepStructure)
         }
         pending = nil
-        enqueue(batch.items, mode: mode)
+        let jobs = makeJobs(batch.items, mode: mode)
+        let conflicting = Self.conflicting(jobs)
+        switch existingFiles {
+        case .keepBoth:
+            enqueue(jobs)
+        case .replace:
+            conflicting.forEach { $0.overwrite = true }
+            enqueue(jobs)
+        case .ask:
+            if conflicting.isEmpty { enqueue(jobs) }
+            else {
+                // wait for the options sheet to close, or the alert won't show
+                let prompt = ExistingFilesPrompt(jobs: jobs, conflicting: conflicting)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { self.existingPrompt = prompt }
+            }
+        }
         return nil
     }
 
     func cancelPending() { pending = nil }
 
-    private func enqueue(_ items: [Source], mode: SaveMode) {
+    /// Answer to the "already exist" alert: replace them, keep both, or (nil) cancel the batch
+    func resolveExisting(replace: Bool?) {
+        guard let prompt = existingPrompt else { return }
+        existingPrompt = nil
+        guard let replace else { return }
+        if replace { prompt.conflicting.forEach { $0.overwrite = true } }
+        enqueue(prompt.jobs)
+    }
+
+    /// Jobs whose .md already exists on disk, one per destination: if two files of the batch
+    /// share a destination, only the first replaces it and the other gets "name (2).md"
+    private static func conflicting(_ jobs: [Job]) -> [Job] {
+        var seen: Set<String> = []
+        var out: [Job] = []
+        for job in jobs where job.state == .waiting {
+            let path = job.destination.path
+            guard !seen.contains(path) else { continue }
+            seen.insert(path)
+            if FileManager.default.fileExists(atPath: path) { out.append(job) }
+        }
+        return out
+    }
+
+    private func enqueue(_ new: [Job]) {
+        jobs.append(contentsOf: new)
+        if new.filter({ $0.state == .waiting }).count > Self.autoStartLimit { paused = true }
+        pump()
+    }
+
+    private func makeJobs(_ items: [Source], mode: SaveMode) -> [Job] {
         let fm = FileManager.default
         var new: [Job] = []
         for item in items {
@@ -224,9 +274,7 @@ final class Converter: ObservableObject {
                 new.append(Job(source: .file(url), rel: url.lastPathComponent, mode: mode))
             }
         }
-        jobs.append(contentsOf: new)
-        if new.filter({ $0.state == .waiting }).count > Self.autoStartLimit { paused = true }
-        pump()
+        return new
     }
 
     /// "https://example.com/docs/report.pdf" → "example.com/report.pdf"
@@ -309,12 +357,21 @@ final class Converter: ObservableObject {
 
     private func convert(_ job: Job) async {
         guard let cli else { job.state = .failed; job.message = L("anydoc not found"); return }
-        let dest = Self.unique(job.destination, excluding: reserved)
-        reserved.insert(dest.path)
-        defer { reserved.remove(dest.path) }
+        let fm = FileManager.default
+        let target = job.overwrite && !reserved.contains(job.destination.path)
+            ? job.destination
+            : Self.unique(job.destination, excluding: reserved)
+        reserved.insert(target.path)
+        defer { reserved.remove(target.path) }
+        // Replacing: convert into a hidden file next to it, and swap only if the conversion succeeds,
+        // so a failed conversion never destroys the existing .md
+        let replacing = fm.fileExists(atPath: target.path)
+        let dest = replacing
+            ? target.deletingLastPathComponent()
+                .appendingPathComponent(".\(target.deletingPathExtension().lastPathComponent)-\(UUID().uuidString.prefix(8)).md")
+            : target
         do {
-            try FileManager.default.createDirectory(at: dest.deletingLastPathComponent(),
-                                                    withIntermediateDirectories: true)
+            try fm.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
         } catch {
             job.state = .failed
             job.message = L("Can't create the folder: %@", error.localizedDescription)
@@ -339,21 +396,26 @@ final class Converter: ObservableObject {
             }
         }
         let firecrawl = ocrMode == .firecrawl ? AnydocCLI.OCR(parseMode: parseMode, apiKey: apiKey, apiURL: apiURL) : nil
-        if var failure = await AnydocCLI.convert(cli, input: input, output: dest, ocr: firecrawl) {
+        var problem: String? = nil
+        if let failure = await AnydocCLI.convert(cli, input: input, output: dest, ocr: firecrawl) {
+            // scanned PDF: OCR on the Mac with Vision
             if failure.needsOCR, ocrMode == .local {
-                // scanned PDF: OCR on the Mac with Vision
-                if let error = await localOCR(job, input: input, output: dest) {
-                    failure = AnydocCLI.Failure(message: error)
-                } else {
-                    finish(job, dest)
-                    return
-                }
+                problem = await localOCR(job, input: input, output: dest)
+            } else {
+                problem = failure.message
             }
-            job.state = .failed
-            job.message = failure.message
-        } else {
-            finish(job, dest)
         }
+        if replacing, problem == nil {
+            do { _ = try fm.replaceItemAt(target, withItemAt: dest) }
+            catch { problem = L("Can't write the file: %@", error.localizedDescription) }
+        }
+        if let problem {
+            if replacing { try? fm.removeItem(at: dest) }
+            job.state = .failed
+            job.message = problem
+            return
+        }
+        finish(job, target)
     }
 
     private func finish(_ job: Job, _ dest: URL) {

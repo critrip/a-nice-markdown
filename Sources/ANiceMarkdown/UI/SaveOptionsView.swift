@@ -43,6 +43,24 @@ struct SaveOptionsView: View {
             }
             .animation(.easeOut(duration: 0.15), value: conv.saveNextToOriginal)
 
+            HStack(spacing: 10) {
+                Image(systemName: "doc.on.doc.fill")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Brand.grey)
+                    .frame(width: 22)
+                Text(L("If the .md file already exists"))
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Brand.ink)
+                Spacer(minLength: 8)
+                Picker("", selection: $conv.existingFiles) {
+                    ForEach(ExistingFiles.allCases, id: \.self) { Text($0.label).tag($0) }
+                }
+                .labelsHidden()
+                .pickerStyle(.menu)
+                .fixedSize()
+            }
+            .padding(.horizontal, 14)
+
             if let error {
                 Label(error, systemImage: "exclamationmark.circle.fill")
                     .font(.system(size: 12))
@@ -88,7 +106,7 @@ struct SaveOptionsView: View {
                         .foregroundStyle(Brand.ink)
                     Text(conv.keepStructure
                          ? L("Clients/Quotes/offer.docx → <folder>/Clients/Quotes/offer.md")
-                         : L("All .md files go straight into the folder (duplicates become “name (2).md”)."))
+                         : L("All .md files go straight into the folder."))
                         .font(.system(size: 11))
                         .foregroundStyle(Brand.grey)
                 }

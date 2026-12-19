@@ -17,101 +17,113 @@ msgstr "PDF escaneado (páginas solo de imagen): activa el OCR para convertirlo.
 msgid "anydoc exited with code %d"
 msgstr "anydoc terminó con el código %d"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:29
+#: Sources/ANiceMarkdown/Core/Converter.swift:26
 msgid "Languages reloaded"
 msgstr "Idiomas recargados"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:127 Sources/ANiceMarkdown/Core/Converter.swift:314
+#: Sources/ANiceMarkdown/Core/Converter.swift:130 Sources/ANiceMarkdown/Core/Converter.swift:359
 msgid "anydoc not found"
 msgstr "anydoc no encontrado"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:128
+#: Sources/ANiceMarkdown/Core/Converter.swift:131
 msgid "Looking for anydoc…"
 msgstr "Buscando anydoc…"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:153 Sources/ANiceMarkdown/UI/ContentView.swift:419
+#: Sources/ANiceMarkdown/Core/Converter.swift:156 Sources/ANiceMarkdown/UI/ContentView.swift:430
 msgid "Enter one or more links starting with http:// or https://"
 msgstr "Escribe uno o más enlaces que empiecen por http:// o https://"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:163
+#: Sources/ANiceMarkdown/Core/Converter.swift:166
 msgid "Nothing to convert in the clipboard: copy files, a link or formatted text (e.g. from Word)."
 msgstr "No hay nada que convertir en el portapapeles: copia archivos, un enlace o texto con formato (p. ej. de Word)."
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:184
+#: Sources/ANiceMarkdown/Core/Converter.swift:187
 msgid "Enter an absolute path (e.g. ~/Documents/markdown)"
 msgstr "Escribe una ruta absoluta (p. ej. ~/Documents/markdown)"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:187 Sources/ANiceMarkdown/Core/Converter.swift:323
+#: Sources/ANiceMarkdown/Core/Converter.swift:190 Sources/ANiceMarkdown/Core/Converter.swift:377
 #, c-format
 msgid "Can't create the folder: %@"
 msgstr "No se puede crear la carpeta: %@"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:247 Sources/ANiceMarkdown/Core/Job.swift:74 Sources/ANiceMarkdown/Core/Job.swift:107
+#: Sources/ANiceMarkdown/Core/Converter.swift:292 Sources/ANiceMarkdown/Core/Job.swift:104 Sources/ANiceMarkdown/Core/Job.swift:139
 msgid "Clipboard"
 msgstr "Portapapeles"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:289
+#: Sources/ANiceMarkdown/Core/Converter.swift:334
 #, c-format
 msgid "Converted: %d"
 msgstr "Convertidos: %d"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:290
+#: Sources/ANiceMarkdown/Core/Converter.swift:335
 #, c-format
 msgid "Errors: %d"
 msgstr "Errores: %d"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:291
+#: Sources/ANiceMarkdown/Core/Converter.swift:336
 #, c-format
 msgid "Queued: %d"
 msgstr "En cola: %d"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:292
+#: Sources/ANiceMarkdown/Core/Converter.swift:337
 #, c-format
 msgid "Skipped: %d"
 msgstr "Omitidos: %d"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:333
+#: Sources/ANiceMarkdown/Core/Converter.swift:387
 msgid "Downloading…"
 msgstr "Descargando…"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:368
-msgid "Markdown copied to the clipboard"
-msgstr "Markdown copiado al portapapeles"
-
-#: Sources/ANiceMarkdown/Core/Converter.swift:382
-#, c-format
-msgid "OCR on this Mac: page %d of %d…"
-msgstr "OCR en este Mac: página %d de %d…"
-
-#: Sources/ANiceMarkdown/Core/Converter.swift:393
+#: Sources/ANiceMarkdown/Core/Converter.swift:410 Sources/ANiceMarkdown/Core/Converter.swift:452
 #, c-format
 msgid "Can't write the file: %@"
 msgstr "No se puede escribir el archivo: %@"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:407
+#: Sources/ANiceMarkdown/Core/Converter.swift:427
+msgid "Markdown copied to the clipboard"
+msgstr "Markdown copiado al portapapeles"
+
+#: Sources/ANiceMarkdown/Core/Converter.swift:441
+#, c-format
+msgid "OCR on this Mac: page %d of %d…"
+msgstr "OCR en este Mac: página %d de %d…"
+
+#: Sources/ANiceMarkdown/Core/Converter.swift:466
 #, c-format
 msgid "Download failed: HTTP %d"
 msgstr "Error en la descarga: HTTP %d"
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:411
+#: Sources/ANiceMarkdown/Core/Converter.swift:470
 msgid "This link is a web page, not a document: anydoc converts files like PDF, Word or Excel."
 msgstr "Este enlace es una página web, no un documento: anydoc convierte archivos como PDF, Word o Excel."
 
-#: Sources/ANiceMarkdown/Core/Converter.swift:417
+#: Sources/ANiceMarkdown/Core/Converter.swift:476
 #, c-format
 msgid "Download failed: %@"
 msgstr "Error en la descarga: %@"
 
-#: Sources/ANiceMarkdown/Core/Job.swift:69
+#: Sources/ANiceMarkdown/Core/Job.swift:74
+msgid "Ask me"
+msgstr "Preguntarme"
+
+#: Sources/ANiceMarkdown/Core/Job.swift:75
+msgid "Keep both"
+msgstr "Conservar ambos"
+
+#: Sources/ANiceMarkdown/Core/Job.swift:76 Sources/ANiceMarkdown/UI/ContentView.swift:50
+msgid "Replace"
+msgstr "Reemplazar"
+
+#: Sources/ANiceMarkdown/Core/Job.swift:99
 #, c-format
 msgid "Items selected: %d"
 msgstr "Elementos seleccionados: %d"
 
-#: Sources/ANiceMarkdown/Core/Localization.swift:158 Sources/ANiceMarkdown/Platform/Platform.swift:37 Sources/ANiceMarkdown/UI/ContentView.swift:396 Sources/ANiceMarkdown/UI/SaveOptionsView.swift:57
+#: Sources/ANiceMarkdown/Core/Localization.swift:149 Sources/ANiceMarkdown/Platform/Platform.swift:37 Sources/ANiceMarkdown/UI/ContentView.swift:407 Sources/ANiceMarkdown/UI/SaveOptionsView.swift:75
 msgid "Convert"
 msgstr "Convertir"
 
-#: Sources/ANiceMarkdown/Core/Localization.swift:163 Sources/ANiceMarkdown/UI/ContentView.swift:221
+#: Sources/ANiceMarkdown/Core/Localization.swift:154 Sources/ANiceMarkdown/UI/ContentView.swift:232
 #, c-format
 msgid "Convert %d"
 msgstr "Convertir %d"
@@ -186,11 +198,11 @@ msgstr "Apariencia"
 msgid "Automatic"
 msgstr "Automático"
 
-#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:50 Sources/ANiceMarkdown/UI/ContentView.swift:80 Sources/ANiceMarkdown/UI/SettingsView.swift:12
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:50 Sources/ANiceMarkdown/UI/ContentView.swift:91 Sources/ANiceMarkdown/UI/SettingsView.swift:12
 msgid "Light"
 msgstr "Claro"
 
-#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:51 Sources/ANiceMarkdown/UI/ContentView.swift:81 Sources/ANiceMarkdown/UI/SettingsView.swift:13
+#: Sources/ANiceMarkdown/UI/ANiceMarkdownApp.swift:51 Sources/ANiceMarkdown/UI/ContentView.swift:92 Sources/ANiceMarkdown/UI/SettingsView.swift:13
 msgid "Dark"
 msgstr "Oscuro"
 
@@ -206,121 +218,134 @@ msgstr "Abrir la carpeta de idiomas…"
 msgid "Reload Languages"
 msgstr "Recargar idiomas"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:76
+#: Sources/ANiceMarkdown/UI/ContentView.swift:47
+msgid "Some Markdown files already exist"
+msgstr "Algunos archivos Markdown ya existen"
+
+#: Sources/ANiceMarkdown/UI/ContentView.swift:51
+msgid "Keep Both"
+msgstr "Conservar ambos"
+
+#: Sources/ANiceMarkdown/UI/ContentView.swift:53 Sources/ANiceMarkdown/UI/ContentView.swift:404 Sources/ANiceMarkdown/UI/SaveOptionsView.swift:72
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: Sources/ANiceMarkdown/UI/ContentView.swift:55
+#, c-format
+msgid "Already in the destination: %d (e.g. “%@”). Replace them, or keep both and number the new ones (“name (2).md”)?"
+msgstr "Ya están en el destino: %d (p. ej. “%@”). ¿Reemplazarlos, o conservar ambos y numerar los nuevos (“nombre (2).md”)?"
+
+#: Sources/ANiceMarkdown/UI/ContentView.swift:87
 msgid "Open anydoc on GitHub"
 msgstr "Abrir anydoc en GitHub"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:79
+#: Sources/ANiceMarkdown/UI/ContentView.swift:90
 msgid "Automatic (follows macOS)"
 msgstr "Automático (sigue a macOS)"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:92 Sources/ANiceMarkdown/UI/ContentView.swift:93
+#: Sources/ANiceMarkdown/UI/ContentView.swift:103 Sources/ANiceMarkdown/UI/ContentView.swift:104
 msgid "Settings"
 msgstr "Ajustes"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:114
+#: Sources/ANiceMarkdown/UI/ContentView.swift:125
 msgid "Drop files, folders or links here"
 msgstr "Suelta aquí archivos, carpetas o enlaces"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:125
+#: Sources/ANiceMarkdown/UI/ContentView.swift:136
 msgid "Choose files or folders…"
 msgstr "Elegir archivos o carpetas…"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:140
+#: Sources/ANiceMarkdown/UI/ContentView.swift:151
 msgid "Drop more files, folders or links"
 msgstr "Suelta más archivos, carpetas o enlaces"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:147
+#: Sources/ANiceMarkdown/UI/ContentView.swift:158
 msgid "Choose…"
 msgstr "Elegir…"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:158 Sources/ANiceMarkdown/UI/ContentView.swift:162
+#: Sources/ANiceMarkdown/UI/ContentView.swift:169 Sources/ANiceMarkdown/UI/ContentView.swift:173
 msgid "Paste"
 msgstr "Pegar"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:163
+#: Sources/ANiceMarkdown/UI/ContentView.swift:174
 msgid "Convert what's in the clipboard: copied files, links or formatted text (⇧⌘V)"
 msgstr "Convierte lo que hay en el portapapeles: archivos copiados, enlaces o texto con formato (⇧⌘V)"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:168
+#: Sources/ANiceMarkdown/UI/ContentView.swift:179
 msgid "Link"
 msgstr "Enlace"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:172 Sources/ANiceMarkdown/UI/ContentView.swift:378
+#: Sources/ANiceMarkdown/UI/ContentView.swift:183 Sources/ANiceMarkdown/UI/ContentView.swift:389
 msgid "Convert from a link"
 msgstr "Convertir desde un enlace"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:173
+#: Sources/ANiceMarkdown/UI/ContentView.swift:184
 msgid "Convert a document from a link (⌘L)"
 msgstr "Convierte un documento desde un enlace (⌘L)"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:188
+#: Sources/ANiceMarkdown/UI/ContentView.swift:199
 msgid "Empty queue"
 msgstr "Vaciar cola"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:190
+#: Sources/ANiceMarkdown/UI/ContentView.swift:201
 msgid "Clear finished"
 msgstr "Quitar terminados"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:229
+#: Sources/ANiceMarkdown/UI/ContentView.swift:240
 msgid "Pause"
 msgstr "Pausa"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:240
+#: Sources/ANiceMarkdown/UI/ContentView.swift:251
 msgid "With Firecrawl OCR, scanned PDFs are uploaded in full to Firecrawl. Don't use it with confidential documents."
 msgstr "Con el OCR de Firecrawl, los PDF escaneados se suben completos a Firecrawl. No lo uses con documentos confidenciales."
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:246 Sources/ANiceMarkdown/UI/SettingsView.swift:27
+#: Sources/ANiceMarkdown/UI/ContentView.swift:257 Sources/ANiceMarkdown/UI/SettingsView.swift:27
 msgid "OCR for scanned PDFs"
 msgstr "OCR para PDF escaneados"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:250 Sources/ANiceMarkdown/UI/SettingsView.swift:28
+#: Sources/ANiceMarkdown/UI/ContentView.swift:261 Sources/ANiceMarkdown/UI/SettingsView.swift:28
 msgid "Off"
 msgstr "Desactivado"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:251 Sources/ANiceMarkdown/UI/SettingsView.swift:29
+#: Sources/ANiceMarkdown/UI/ContentView.swift:262 Sources/ANiceMarkdown/UI/SettingsView.swift:29
 msgid "On this Mac"
 msgstr "En este Mac"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:258
+#: Sources/ANiceMarkdown/UI/ContentView.swift:269
 msgid "Off: scanned PDFs fail · On this Mac: macOS reads them, nothing is uploaded · Firecrawl: uploaded in full"
 msgstr "Desactivado: los PDF escaneados fallan · En este Mac: los lee macOS, no se sube nada · Firecrawl: se suben completos"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:261
+#: Sources/ANiceMarkdown/UI/ContentView.swift:272
 msgid "OCR settings…"
 msgstr "Ajustes de OCR…"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:269
+#: Sources/ANiceMarkdown/UI/ContentView.swift:280
 msgid "Open last destination"
 msgstr "Abrir el último destino"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:319
+#: Sources/ANiceMarkdown/UI/ContentView.swift:330
 msgid "anydoc is not installed"
 msgstr "anydoc no está instalado"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:322
+#: Sources/ANiceMarkdown/UI/ContentView.swift:333
 msgid "A Nice Markdown needs the anydoc command-line tool. Install it with Node.js:"
 msgstr "A Nice Markdown necesita la herramienta de línea de comandos anydoc. Instálala con Node.js:"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:333
+#: Sources/ANiceMarkdown/UI/ContentView.swift:344
 msgid "Copy command"
 msgstr "Copiar comando"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:343 Sources/ANiceMarkdown/UI/SettingsView.swift:64
+#: Sources/ANiceMarkdown/UI/ContentView.swift:354 Sources/ANiceMarkdown/UI/SettingsView.swift:64
 msgid "Check again"
 msgstr "Volver a comprobar"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:348
+#: Sources/ANiceMarkdown/UI/ContentView.swift:359
 msgid "Open on GitHub"
 msgstr "Abrir en GitHub"
 
-#: Sources/ANiceMarkdown/UI/ContentView.swift:387
+#: Sources/ANiceMarkdown/UI/ContentView.swift:398
 msgid "Links to PDF, Word, Excel, PowerPoint… files. One per line. Web pages are not supported."
 msgstr "Enlaces a archivos PDF, Word, Excel, PowerPoint… Uno por línea. Las páginas web no son compatibles."
-
-#: Sources/ANiceMarkdown/UI/ContentView.swift:393 Sources/ANiceMarkdown/UI/SaveOptionsView.swift:54
-msgid "Cancel"
-msgstr "Cancelar"
 
 #: Sources/ANiceMarkdown/UI/JobRow.swift:29
 msgid "Remove from list"
@@ -374,21 +399,25 @@ msgstr "Cada .md se guarda en la misma carpeta que su archivo de origen."
 msgid "Links and clipboard content are always saved in a folder."
 msgstr "Los enlaces y el contenido del portapapeles siempre se guardan en una carpeta."
 
-#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:79
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:51
+msgid "If the .md file already exists"
+msgstr "Si el .md ya existe"
+
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:97
 msgid "Browse…"
 msgstr "Explorar…"
 
-#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:86
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:104
 msgid "Recreate the folder structure"
 msgstr "Recrear la estructura de carpetas"
 
-#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:90
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:108
 msgid "Clients/Quotes/offer.docx → <folder>/Clients/Quotes/offer.md"
 msgstr "Clientes/Presupuestos/oferta.docx → <carpeta>/Clientes/Presupuestos/oferta.md"
 
-#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:91
-msgid "All .md files go straight into the folder (duplicates become “name (2).md”)."
-msgstr "Todos los .md van directamente a la carpeta (los nombres repetidos pasan a ser “nombre (2).md”)."
+#: Sources/ANiceMarkdown/UI/SaveOptionsView.swift:109
+msgid "All .md files go straight into the folder."
+msgstr "Todos los .md van directamente a la carpeta."
 
 #: Sources/ANiceMarkdown/UI/SettingsView.swift:9
 msgid "General"

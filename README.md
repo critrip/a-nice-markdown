@@ -26,7 +26,7 @@ see [Relationship with anydoc and Firecrawl](#relationship-with-anydoc-and-firec
 - **Every [anydoc](https://github.com/firecrawl/anydoc) format**: 21 file extensions across documents, presentations, spreadsheets, PDF and EPUB.
 - **You decide where files go**, at every conversion: a folder of your choice (optionally mirroring the
   original folder structure) or next to each original file.
-- **Never overwrites**: if `report.md` exists, the new file becomes `report (2).md`.
+- **Existing files**: if `report.md` is already there, the app asks whether to replace it or keep both (the new one becomes `report (2).md`). You can also pick *Keep both* or *Replace* once and for all in the save sheet. A file is replaced only after its new conversion succeeds.
 - **A real queue**: three conversions at a time, Play and Pause for large batches, per-file status and errors.
 - **Scanned PDFs**: OCR **on your Mac** with Apple's Vision framework, or through Firecrawl Parse if you choose to.
 - **Private by default**: everything runs locally unless you explicitly pick an online service.

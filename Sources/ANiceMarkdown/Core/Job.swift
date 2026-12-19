@@ -56,6 +56,36 @@ enum SaveMode {
     case folder(URL, keepStructure: Bool)
 }
 
+/// What to do when a Markdown file with the same name already exists in the destination
+enum ExistingFiles: String, CaseIterable {
+    /// ask once per batch: replace or keep both
+    case ask
+    /// never overwrite: "name.md" → "name (2).md"
+    case keepBoth
+    /// replace the existing file (only after a successful conversion)
+    case replace
+
+    static var saved: ExistingFiles {
+        ExistingFiles(rawValue: UserDefaults.standard.string(forKey: "existingFiles") ?? "") ?? .ask
+    }
+
+    var label: String {
+        switch self {
+        case .ask: return L("Ask me")
+        case .keepBoth: return L("Keep both")
+        case .replace: return L("Replace")
+        }
+    }
+}
+
+/// Files of a batch whose .md already exists, waiting for "Replace" or "Keep Both"
+struct ExistingFilesPrompt: Identifiable {
+    let id = UUID()
+    let jobs: [Job]
+    /// one job per destination that already exists on disk
+    let conflicting: [Job]
+}
+
 /// Added items waiting for the user to choose where to save them
 struct PendingBatch: Identifiable {
     let id = UUID()
@@ -87,6 +117,8 @@ final class Job: ObservableObject, Identifiable {
     @Published var state: JobState
     @Published var output: URL? = nil
     @Published var message: String = ""
+    /// Replace the existing .md at `destination` instead of creating "name (2).md"
+    var overwrite = false
 
     init(source: Source, rel: String, mode: SaveMode) {
         self.source = source
